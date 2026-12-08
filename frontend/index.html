@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PopPunk AU Studio Manager — Mac M1 &amp; Logic Pro</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand">
+        <span class="brand-led"></span>
+        <div>
+          <h1>PopPunk AU Studio Manager</h1>
+          <p class="subtitle">Mac M1 · Logic Pro 12/13 · Pop Punk / Easycore / Alt-Rock</p>
+        </div>
+      </div>
+      <span id="os-mode-badge" class="badge badge-os">Rilevamento OS...</span>
+      <span id="sse-status" class="sse-pill sse-connecting" title="Stato connessione live">
+        <span class="sse-dot"></span>
+        <span class="sse-text">Connessione...</span>
+      </span>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="btn-download-all" class="btn btn-primary">
+        <span class="btn-icon">⬇</span> Scarica Tutti i Verificati
+      </button>
+      <button id="btn-scan-discoveries" class="btn btn-secondary">
+        <span class="btn-icon">🔍</span> Cerca Novità Ora
+      </button>
+      <button id="btn-rescan-au" class="btn btn-accent hidden">
+        <span class="btn-icon">🎛</span> Scansiona AU Logic
+      </button>
+    </div>
+  </header>
+
+  <!-- KPI SUMMARY STRIP -->
+  <section class="kpi-strip" aria-label="Riepilogo Libreria">
+    <div class="kpi-card">
+      <span class="kpi-label">Totale Plugin</span>
+      <span id="kpi-total" class="kpi-value">—</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Auto-Download (Tier A)</span>
+      <span id="kpi-tier-a" class="kpi-value text-sky">—</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Scaricati &amp; Verificati</span>
+      <span id="kpi-downloaded" class="kpi-value text-green">—</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Installati su Mac</span>
+      <span id="kpi-installed" class="kpi-value text-amber">—</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Novità Da Approvare</span>
+      <span id="kpi-discoveries" class="kpi-value text-rose">—</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Spazio Disco</span>
+      <span id="kpi-disk" class="kpi-value">— MB</span>
+    </div>
+  </section>
+
+  <!-- NAVIGATION TABS -->
+  <nav class="tabs-nav" role="tablist">
+    <button class="tab-btn active" data-tab="library" role="tab" aria-selected="true">
+      Libreria Plugin
+    </button>
+    <button class="tab-btn" data-tab="queue" role="tab" aria-selected="false">
+      Coda Download Live <span id="tab-queue-badge" class="tab-badge hidden">0</span>
+    </button>
+    <button class="tab-btn" data-tab="discoveries" role="tab" aria-selected="false">
+      Novità Da Approvare <span id="tab-disc-badge" class="tab-badge hidden">0</span>
+    </button>
+    <button class="tab-btn" data-tab="playbook" role="tab" aria-selected="false">
+      Playbook Pop Punk / Easycore
+    </button>
+    <button class="tab-btn" data-tab="settings" role="tab" aria-selected="false">
+      Impostazioni &amp; Portabilità
+    </button>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-container">
+    <!-- TAB 1: LIBRERIA PLUGIN -->
+    <section id="tab-library" class="tab-panel active">
+      <div class="toolbar">
+        <div class="filter-group" id="category-filters">
+          <button class="pill active" data-category="">Tutti</button>
+          <button class="pill" data-category="01_Produzione">01 Produzione</button>
+          <button class="pill" data-category="02_Mixaggio">02 Mixaggio</button>
+          <button class="pill" data-category="03_AmpSim_Chitarra_Basso">03 Amp Sim</button>
+        </div>
+        <div class="toolbar-right">
+          <select id="tier-filter" class="select-input" aria-label="Filtra per Tier">
+            <option value="">Tutti i Tier</option>
+            <option value="direct">Auto-Download (Tier A)</option>
+            <option value="account">Account / Manager (Tier B)</option>
+          </select>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Cerca plugin, vendor, ruolo (es. snare, amp, vocal)..."
+          />
+        </div>
+      </div>
+
+      <div id="plugins-grid" class="plugins-grid">
+        <div class="empty-state">Caricamento libreria plugin...</div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CODA DOWNLOAD LIVE -->
+    <section id="tab-queue" class="tab-panel">
+      <div class="split-layout">
+        <div class="panel-box">
+          <div class="panel-header">
+            <h2>Stato Download &amp; Verifiche</h2>
+            <span class="text-muted">Aggiornamento in tempo reale via SSE</span>
+          </div>
+          <div id="queue-list" class="queue-list">
+            <div class="empty-state">Nessun download attivo o recente.</div>
+          </div>
+        </div>
+        <div class="panel-box">
+          <div class="panel-header">
+            <h2>Log Attività Live</h2>
+            <button id="btn-clear-log" class="btn btn-xs btn-ghost">Pulisci</button>
+          </div>
+          <div id="activity-log" class="activity-log">
+            <div class="log-entry text-muted">In attesa di eventi...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: NOVITÀ DA APPROVARE -->
+    <section id="tab-discoveries" class="tab-panel">
+      <div class="panel-box">
+        <div class="panel-header">
+          <div>
+            <h2>Radar Novità Freeware &amp; Release AU</h2>
+            <p class="text-muted">Candidati filtrati da RSS audio e GitHub Releases (solo Apple Silicon / macOS AU).</p>
+          </div>
+          <button id="btn-scan-discoveries-tab" class="btn btn-secondary">🔍 Scansiona Ora</button>
+        </div>
+        <div id="discoveries-list" class="discoveries-list">
+          <div class="empty-state">Nessuna novità in attesa di approvazione.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PLAYBOOK POP PUNK / EASYCORE -->
+    <section id="tab-playbook" class="tab-panel">
+      <div class="playbook-header">
+        <div>
+          <h2 id="playbook-title">Playbook Pop Punk / Easycore</h2>
+          <p id="playbook-refs" class="text-muted"></p>
+        </div>
+      </div>
+      <div id="playbook-sections" class="playbook-grid">
+        <div class="empty-state">Caricamento playbook...</div>
+      </div>
+    </section>
+
+    <!-- TAB 5: IMPOSTAZIONI & PORTABILITÀ -->
+    <section id="tab-settings" class="tab-panel">
+      <div class="split-layout">
+        <form id="settings-form" class="panel-box settings-form">
+          <div class="panel-header">
+            <h2>Configurazione Studio Manager</h2>
+          </div>
+
+          <div class="form-group">
+            <label for="set-download-dir">Cartella Download / Archivio Portatile</label>
+            <input type="text" id="set-download-dir" class="text-input" required />
+            <small class="help-text">Usa una cartella sincronizzata o su SSD esterno per trasferire facilmente su Mac.</small>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="set-interval">Frequenza Controllo Novità (ore)</label>
+              <input type="number" id="set-interval" class="text-input" min="1" max="168" required />
+            </div>
+            <div class="form-group">
+              <label for="set-concurrent">Download Concorrenti</label>
+              <input type="number" id="set-concurrent" class="text-input" min="1" max="5" required />
+            </div>
+          </div>
+
+          <div class="form-group checkbox-group">
+            <input type="checkbox" id="set-auto-download" />
+            <label for="set-auto-download">Abilita Auto-Download per nuovi plugin Tier A verificati</label>
+          </div>
+
+          <div class="form-group">
+            <label for="set-vt-key">VirusTotal API Key (opzionale)</label>
+            <input type="password" id="set-vt-key" class="text-input" placeholder="Lascia vuoto per usare solo SHA-256 + HTTPS" />
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Salva Impostazioni</button>
+            <span id="settings-save-msg" class="save-msg"></span>
+          </div>
+        </form>
+
+        <div class="panel-box">
+          <div class="panel-header">
+            <h2>Portabilità Windows → Mac M1 (Logic Pro)</h2>
+          </div>
+          <div class="portability-content">
+            <p>
+              Puoi usare questo manager su <strong>Windows</strong> come stazione di raccolta e verifica,
+              e poi spostare l'intera libreria su <strong>Mac M1</strong> senza riscaricare nulla:
+            </p>
+            <ol class="steps-list">
+              <li>Scarica tutti i plugin Tier A verificati su Windows (verranno salvati nella cartella download configurata).</li>
+              <li>Clicca su <strong>Esporta Guida Offline Mac</strong> qui sotto per generare un riepilogo HTML/Markdown pronto per macOS.</li>
+              <li>Copia l'intera cartella del progetto (inclusa <code>downloads/</code> e <code>data/poppunk_studio.db</code>) su SSD esterno o cloud verso il tuo Mac M1.</li>
+              <li>Su Mac, avvia <code>./scripts/start.sh</code>: l'app rileverà automaticamente macOS e abiliterà il pulsante <strong>Scansiona AU Logic</strong>.</li>
+              <li>Installa i pacchetti <code>.pkg</code> / <code>.dmg</code> e verifica i componenti in <code>/Library/Audio/Plug-Ins/Components/</code>.</li>
+            </ol>
+            <div class="export-box">
+              <button id="btn-export-guide" class="btn btn-accent">📄 Esporta Guida Offline Mac</button>
+              <span id="export-status" class="help-text"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL DETTAGLI PLUGIN & GUIDA POP PUNK -->
+  <div id="plugin-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-title">Nome Plugin</h2>
+          <p id="modal-subtitle" class="text-muted">Vendor · Categoria</p>
+        </div>
+        <button id="modal-close" class="btn btn-ghost btn-icon-only" aria-label="Chiudi">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="modal-badges" class="badges-row"></div>
+
+        <div class="modal-section">
+          <h3>🎸 Guida Uso Pop Punk / Easycore</h3>
+          <p id="modal-poppunk-guide"></p>
+        </div>
+
+        <div class="modal-section">
+          <h3>🍎 Installazione su Mac M1 &amp; Logic Pro</h3>
+          <p id="modal-install-guide"></p>
+        </div>
+
+        <div class="modal-section grid-2">
+          <div>
+            <h4>Componenti AU (.component)</h4>
+            <p id="modal-au-names" class="mono-text"></p>
+          </div>
+          <div>
+            <h4>Verifica Sicurezza (SHA-256)</h4>
+            <p id="modal-sha256" class="mono-text break-all"></p>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <h4>Fonti &amp; Recensioni</h4>
+          <p id="modal-reviews" class="text-muted"></p>
+        </div>
+      </div>
+      <div class="modal-footer" id="modal-footer-actions"></div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

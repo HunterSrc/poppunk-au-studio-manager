@@ -1,0 +1,22 @@
+# Python & Virtual Environment
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Local Database, Logs & Runtime Data
+data/
+*.db
+*.sqlite
+*.log
+
+# Downloaded macOS AU Installers (large binaries)
+downloads/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.env
