@@ -4,7 +4,8 @@
 ![Target DAW](https://img.shields.io/badge/Logic%20Pro-12%20%2F%2013%20(AU%20Apple%20Silicon)-22c55e?style=flat-square)
 ![License Policy](https://img.shields.io/badge/Plugins-100%25%20Freeware%20(Zero%20Trial)-f59e0b?style=flat-square)
 ![Backend](https://img.shields.io/badge/Backend-FastAPI%20%2B%20SSE-0ea5e9?style=flat-square)
-![Tests](https://img.shields.io/badge/Tests-44%20Passed%20(pytest)-22c55e?style=flat-square)
+![Logic Presets](https://img.shields.io/badge/Logic%20Presets-A--E%20%2B%205%20Skills-a855f7?style=flat-square)
+![Tests](https://img.shields.io/badge/Tests-51%20Passed%20(pytest)-22c55e?style=flat-square)
 
 **Workstation Manager portabile e servizio in background** per raccogliere, verificare, scaricare e organizzare **plugin gratuiti permanenti in formato Audio Unit (`.component`) per Mac M1 / Logic Pro**, calibrati su **Alternative Rock, Pop Punk, Easycore ed Emo Punk** (riferimenti sonori: *All Time Low, Neck Deep, Wel, Finley, NASKA*).
 
@@ -23,6 +24,7 @@
   - **Tier A (`direct` — 16 plugin)**: download automatico in streaming con barra di avanzamento live via **SSE** (`/api/events`).
   - **Tier B (`account` — 12 plugin)**: tracciamento in dashboard con link ufficiale, guida passo-passo e rilevamento automatico `.component` su Mac (senza mai aggirare login o CAPTCHA).
 - **Playbook Interattivo Pop Punk / Easycore**: catene di segnale pronte per *Drums, Bass Split, Wall of Guitars, Vocals, Easycore Synths/FX, Mix Bus* collegate direttamente ai plugin del catalogo.
+- **Libreria Preset Logic Pro (A–E) + 5 Skill Dedicate**: preset classificati su 4 assi (JSON + Markdown + 12 XML copy-paste `TDR Nova`) e 5 Skill Antigravity per generare chain su misura tarate su BPM, microfono, accordatura e stile.
 - **Radar Novità in Background**: controlla periodicamente feed RSS autorevoli (*Bedroom Producers Blog, Rekkerd*) e release GitHub verificate, scarta automaticamente trial/demo e mette i candidati nella coda **"Da Approvare"** (nessun download non approvato).
 
 ---
@@ -77,15 +79,51 @@ Su macOS si attiva automaticamente il **macOS Logic Assistant** che scansiona `/
 ## 📦 Trasferimento Libreria Windows → Mac M1
 
 1. Scarica i plugin su Windows nella cartella `downloads/` (organizzata per categoria).
-2. Copia la cartella `downloads/` (o l'intero progetto) su SSD/chiavetta verso il Mac M1.
+2. Copia la cartella `downloads/` insieme a `presets/` (o clona/aggiorna l'intero repository Git) verso il Mac M1.
 3. Apri `downloads/GUIDA_INSTALLAZIONE_MAC.md` sul Mac oppure avvia `./scripts/start.sh` per usare la dashboard con apertura guidata degli installer.
+4. Segui [presets/README.md](./presets/README.md) per ricreare e salvare una sola volta le chain come `.cst` / `.patch` (Summing Track Stack) dentro `~/Music/Audio Music Apps/`.
+
+---
+
+## 🎛️ Libreria Preset Logic Pro (Categorie A–E) & 5 Skill On-Demand
+
+Oltre al download e alla gestione dei plugin AU, il repository include una libreria completa e versionata di **Chain & Preset per Logic Pro** in [`presets/`](./presets/README.md), progettata rigorosamente sui **24 plugin freeware scaricati + Stock Logic Pro** (policy 100% Zero-Trial).
+
+| Cat. | Strumento | Scheda & JSON | Skill Dedicata (`.agents/skills/`) |
+| :---: | :--- | :--- | :--- |
+| **A** | **Voce Maschile Pop Punk (Clean)** *(3 varianti + Doubles/Gang + 5 Aux)* | [Markdown](./presets/A_vocal_male_poppunk/PRESETS_VOCAL_CLEAN.md) · [JSON](./presets/A_vocal_male_poppunk/chains.json) | `logic-chain-vocal-poppunk` |
+| **B** | **Voce Maschile Pop Punk Sporca** *(Raspy, Raw Shout, Easycore Scream + Parallel Grit)* | [Markdown](./presets/B_vocal_male_dirty/PRESETS_VOCAL_DIRTY.md) · [JSON](./presets/B_vocal_male_dirty/chains.json) | `logic-chain-vocal-dirty` |
+| **C** | **Chitarre Ritmiche Pop Punk** *(Crunch, Double Tight, Quad Wall + Bus + Fallback)* | [Markdown](./presets/C_guitar_rhythm_poppunk/PRESETS_GUITAR_RHYTHM.md) · [JSON](./presets/C_guitar_rhythm_poppunk/chains.json) | `logic-chain-guitar-rhythm` |
+| **D** | **Chitarre Lead & Clean Pop Punk** *(Octaves, Solo, Emo Clean Arpeggio + Sends)* | [Markdown](./presets/D_guitar_lead_poppunk/PRESETS_GUITAR_LEAD.md) · [JSON](./presets/D_guitar_lead_poppunk/chains.json) | `logic-chain-guitar-lead` |
+| **E** | **Drum Pop Punk** *(Summing Stack Multi-Traccia + Stereo Kit All-in-One)* | [Markdown](./presets/E_drums_poppunk/PRESETS_DRUMS.md) · [JSON](./presets/E_drums_poppunk/chains.json) | `logic-chain-drums` |
+
+### Risorse & Open-Format
+- **Tassonomia Multi-Asse (`S0–S7`, `FIXED / SOURCE_DEPENDENT / TASTE`) & Tabella BPM→ms**: [presets/TAXONOMY_AND_SETTINGS_GUIDE.md](./presets/TAXONOMY_AND_SETTINGS_GUIDE.md)
+- **12 Preset XML Copy-Paste per `TDR Nova`**: [presets/open_format/IMPORT_GUIDE.md](./presets/open_format/IMPORT_GUIDE.md) *(incolla direttamente in TDR Nova via `Paste State` su Mac)*
+- **Schema di Validazione**: [presets/schema/chain_preset.schema.json](./presets/schema/chain_preset.schema.json)
+
+### Come Usare le 5 Skill per Preset Su Misura
+Quando lavori con l'agente in questo workspace, puoi chiedere un preset adattato al tuo brano indicando **sottogenere/band, BPM, sorgente/microfono e difetti della traccia**: la skill calcolerà automaticamente tutti i tempi in ms dal BPM e restituirà gli slot ordinati `S0→S7` + blocco XML `TDR Nova`.
+- *Esempio Voce Sporca:* `"Dammi una chain Logic per voce maschile sporca stile Neck Deep a 180 BPM registrata con SM7B un po' nasale"`
+- *Esempio Chitarre:* `"Prepara una chain chitarre ritmiche quad-track Easycore in Drop C a 175 BPM con fallback senza file NAM"`
+- *Esempio Batteria:* `"Genera un Summing Stack batteria Pop Punk a 185 BPM con rullante che buca il muro di chitarre"`
+
+### ⚠️ Accorgimenti Tecnici Importanti (Logic Pro su Mac M1)
+- **Zero-Trial / Demo**: eventuali installer demo (es. `ValhallaFutureVerbOSXDemo`) vanno esclusi dalle chain per mantenere la libreria 100% permanente.
+- **Circuiti Reali di Logic `Compressor`**: imposta sempre **`Auto Gain = Off`**. Usa **`Vintage VCA`** per lo SSL G-Bus (Drum Bus a `30 ms` attack), **`Studio VCA`** per Focusrite Red 3 (pulito/vocal bus/toms), **`Studio FET`** per 1176, **`Vintage Opto`** per LA-2A e **`Platinum Digital`** per il sidechain ducking sugli Aux.
+- **Limiti Free Edition & Utility Incluse**: su `Auburn Graillon 2` usa solo Pitch Correction/Shifter (no `PTM`/`Bitcrusher`); su `Auburn Couture` usa solo il motore transienti (no `Saturation`); su `Panagement 2` usa `Pan`/`Far`/`Width` (no Binaural Delay). Ricorda inoltre che **`Kilohearts Essentials` include gratuitamente `kHs Clipper`**, ideale per il peak shaving su rullante e Drum Bus.
+- **Dragonfly Reverb AU su macOS**: se l'installer GitHub v3.2.10 non include il `.component` AU sul tuo Mac, usa la build AU gratuita di PluginGuru oppure sostituisci 1:1 con **`TAL-Reverb-4`** (plate) / **`Logic Tape Delay`** (slap/room), già indicati come fallback in ogni preset.
+- **Salvataggio Nativo `.cst` / `.patch`**: i file binari di Logic vanno salvati una sola volta sul Mac (`Setting > Save Channel Strip Setting as...` per `.cst`; **Library `Y` > `Save...`** su un **Summing Track Stack** per salvare l'intera batteria/chitarre/voci con Bus e Aux in un unico `.patch`).
 
 ---
 
 ## 🧪 Test & Manutenzione
 
 ```powershell
-# Suite completa (44 test: sicurezza, discovery RSS, API, downloader)
+# Validazione dedicata libreria preset (A-E), 12 XML TDR Nova e 5 Skill
+.\.venv\Scripts\python scripts/validate_presets.py
+
+# Suite completa (51 test: sicurezza, discovery RSS, API, downloader, preset & skill)
 .\.venv\Scripts\pytest -v
 
 # Controllo sintassi frontend
