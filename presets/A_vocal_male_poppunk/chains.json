@@ -1,0 +1,971 @@
+{
+  "schema_version": "1.0.0",
+  "category_code": "A",
+  "category_name": "Voce Maschile Pop Punk (Clean)",
+  "category_slug": "vocal_male_poppunk",
+  "target_daw": "Logic Pro (macOS Apple Silicon AU)",
+  "authorized_plugin_policy": "24_downloaded_freeware_plus_logic_stock_zero_trial",
+  "variants": [
+    {
+      "id": "A1_classic_organic",
+      "name": "Classic Organic Pop Punk Lead",
+      "intensity": "classic_organic",
+      "reference_artists": ["Blink-182 (Enema / TOYPAJ)", "Finley", "Sum 41"],
+      "sonic_goal": "Voce maschile energica, corpo naturale nel petto, presenza crunchy nei medi, respiri umani e zero patina artificiale.",
+      "logic_architecture": "Traccia Audio Mono (Lead) → Vocal Summing Stack Master + 4 Aux Sends (Slap/Room, Plate, 1/8 Delay, Throw).",
+      "tracking_discipline": "Clip-gain manuale prima dello Slot 1 per mantenere strofa e ritornello entro ±3 dB. Registra almeno 2 doppie reali per i ritornelli.",
+      "bpm_dependent_rules": [
+        "Pre-Delay Plate (Aux 1): T_1/32 = 7500 / BPM (circa 35-55 ms) per staccare le consonanti dalla coda.",
+        "Slapback (Aux 2): 75-115 ms (circa T_1/16 = 15000 / BPM) per spessore organico stile Eric Valentine.",
+        "Delay Stereo (Aux 3): Sync 1/8 (30000 / BPM) con feedback 15-22%.",
+        "Release Studio FET: 60-90 ms affinché l'ago torni a 0 dB tra una sillaba e l'altra."
+      ],
+      "channels": [
+        {
+          "strip_id": "A1_lead_track",
+          "strip_name": "VOX LEAD — Classic Organic",
+          "logic_track_type": "audio_track",
+          "panning": "Center (0)",
+          "gain_staging_target": "-18 dBFS RMS / picchi -10 a -6 dBFS prima dello Slot 1",
+          "slots": [
+            {
+              "slot_order": 0,
+              "stage": "S0_PREP",
+              "plugin_id": "manual-clip-gain",
+              "plugin_name": "Logic Region Gain (Clip-Gain)",
+              "logic_menu_path": "Region Inspector > Gain",
+              "role": "Livellamento pre-insert strofa/ritornello e attenuazione respiri",
+              "parameters": [
+                { "name": "Input RMS Target", "value": "-18 dBFS", "safe_range": "-20 to -16 dBFS", "classification": "SOURCE_DEPENDENT", "target_meter": "Picchi massimi -10 / -6 dBFS su Channel Meter" },
+                { "name": "Breath Attenuation", "value": "-4 to -6 dB", "safe_range": "-8 to -3 dB", "classification": "TASTE", "notes": "Mantieni i respiri udibili e organici in stile punk classico" }
+              ]
+            },
+            {
+              "slot_order": 1,
+              "stage": "S1_CLEANUP",
+              "plugin_id": "auburn-graillon",
+              "plugin_name": "Auburn Sounds Graillon 2 (Free)",
+              "logic_menu_path": "Audio Units > Auburn Sounds > Graillon 2",
+              "role": "Pitch tightening leggerissimo e naturale (opzionale su take molto grezzi)",
+              "optional": true,
+              "free_edition_guard": "Usa SOLO Pitch Correction / Pitch Shifter. PTM e Bitcrusher sono bloccati nella versione Free.",
+              "parameters": [
+                { "name": "Scale Keyboard", "value": "Tonalità del brano", "safe_range": "Maggiore/Minore brano", "classification": "SOURCE_DEPENDENT" },
+                { "name": "Correction", "value": "30%", "safe_range": "20% - 40%", "classification": "TASTE" },
+                { "name": "Smooth", "value": "45 ms", "safe_range": "35 - 55 ms", "classification": "TASTE" },
+                { "name": "Inertia", "value": "45%", "safe_range": "40% - 60%", "classification": "FIXED" },
+                { "name": "Snap Range", "value": "2-3 st", "safe_range": "2 - 3 semitones", "classification": "FIXED" }
+              ]
+            },
+            {
+              "slot_order": 2,
+              "stage": "S1_CLEANUP",
+              "plugin_id": "logic-channel-eq",
+              "plugin_name": "Logic Channel EQ",
+              "logic_menu_path": "EQ > Channel EQ",
+              "role": "Pulizia sub, prossimità e risonanze nasali/inscatolate",
+              "parameters": [
+                { "name": "HPF", "value": "90 Hz (18 dB/oct)", "safe_range": "80 - 100 Hz", "classification": "SOURCE_DEPENDENT", "notes": "Appena sotto la fondamentale maschile" },
+                { "name": "Low-Mid Mud Cut", "value": "260 Hz, -3.0 dB, Q 2.0", "safe_range": "220-320 Hz, -2.0 to -4.0 dB", "classification": "SOURCE_DEPENDENT" },
+                { "name": "Boxiness Cut", "value": "580 Hz, -2.0 dB, Q 2.5", "safe_range": "500-650 Hz, -1.5 to -3.0 dB", "classification": "SOURCE_DEPENDENT" },
+                { "name": "Nasal Notch", "value": "1.25 kHz, -1.5 dB, Q 3.5", "safe_range": "1.1-1.4 kHz, 0 to -3.0 dB", "classification": "SOURCE_DEPENDENT" }
+              ]
+            },
+            {
+              "slot_order": 3,
+              "stage": "S3_DYNAMICS",
+              "plugin_id": "logic-compressor",
+              "plugin_name": "Logic Compressor (Studio FET — 1176)",
+              "logic_menu_path": "Dynamics > Compressor",
+              "role": "Compressione seriale Stadio 1: controllo picchi veloci mantenendo attacco consonanti",
+              "parameters": [
+                { "name": "Circuit Model", "value": "Studio FET", "safe_range": "Studio FET / Vintage FET", "classification": "FIXED" },
+                { "name": "Auto Gain", "value": "Off", "safe_range": "Off", "classification": "FIXED" },
+                { "name": "Ratio", "value": "4:1", "safe_range": "4:1 - 6:1", "classification": "FIXED" },
+                { "name": "Attack", "value": "10 ms", "safe_range": "8 - 12 ms", "classification": "FIXED" },
+                { "name": "Release", "value": "75 ms", "safe_range": "60 - 90 ms", "classification": "TASTE", "bpm_formula": "Recupera prima della sillaba successiva" },
+                { "name": "Threshold", "value": "Tarare su meter", "safe_range": "-24 to -14 dB", "classification": "SOURCE_DEPENDENT", "target_meter": "3-5 dB GR sui picchi (max 7 dB sul ritornello)" },
+                { "name": "Distortion", "value": "Soft", "safe_range": "Off / Soft", "classification": "TASTE" }
+              ]
+            },
+            {
+              "slot_order": 4,
+              "stage": "S3_DYNAMICS",
+              "plugin_id": "klanghelm-mjucjr",
+              "plugin_name": "Klanghelm MJUC jr.",
+              "logic_menu_path": "Audio Units > Klanghelm > MJUC jr.",
+              "role": "Compressione seriale Stadio 2: livellamento valvolare Vari-Mu morbido e caldo",
+              "parameters": [
+                { "name": "TIMING", "value": "AUTO", "safe_range": "AUTO / SLOW", "classification": "FIXED" },
+                { "name": "COMPRESS", "value": "Tarare su VU GR", "safe_range": "20 - 50", "classification": "SOURCE_DEPENDENT", "target_meter": "2-4 dB GR costante sulle frasi sostenute" },
+                { "name": "MAKE-UP", "value": "+3.0 dB", "safe_range": "+1.5 to +5.0 dB", "classification": "SOURCE_DEPENDENT", "target_meter": "Livello percepito identico al bypass" }
+              ]
+            },
+            {
+              "slot_order": 5,
+              "stage": "S5_DYNAMIC_EQ_DEESS",
+              "plugin_id": "tdr-nova",
+              "plugin_name": "TDR Nova",
+              "logic_menu_path": "Audio Units > Tokyo Dawn Labs > TDR Nova",
+              "role": "Presence boost organico + guardia dinamica su asprezza 3.5-4.2 kHz e prossimità",
+              "open_format_ref": "presets/open_format/tdr_nova/A1_vocal_clean_classic.xml",
+              "parameters": [
+                { "name": "Band I (Dyn Proximity)", "value": "260 Hz Bell, Q 1.8, Gain 0 dB, Dyn ON, Ratio 2.5:1, Atk 15 ms, Rel 100 ms", "safe_range": "220-300 Hz, max -2 dB GR", "classification": "SOURCE_DEPENDENT", "target_meter": "-1.5 a -2.5 dB GR solo su frasi vicine al mic" },
+                { "name": "Band II (Presence Lift)", "value": "3.0 kHz Bell, Q 1.0, Gain +2.0 dB, Dyn OFF", "safe_range": "2.8-3.4 kHz, +1.5 to +2.5 dB", "classification": "TASTE" },
+                { "name": "Band III (Dyn Harshness)", "value": "3.8 kHz Bell, Q 2.8, Gain 0 dB, Dyn ON, Ratio 3:1, Atk 5 ms, Rel 60 ms", "safe_range": "3.5-4.2 kHz, -1.5 to -3.0 dB GR", "classification": "SOURCE_DEPENDENT", "target_meter": "-2 dB GR solo sugli acuti spinti" },
+                { "name": "Band IV (Organic Air)", "value": "11 kHz High S, Q 0.7, Gain +2.0 dB, Dyn OFF", "safe_range": "10-12 kHz, +1.5 to +2.5 dB", "classification": "TASTE" }
+              ]
+            },
+            {
+              "slot_order": 6,
+              "stage": "S5_DYNAMIC_EQ_DEESS",
+              "plugin_id": "logic-deesser-2",
+              "plugin_name": "Logic DeEsser 2",
+              "logic_menu_path": "Dynamics > DeEsser 2",
+              "role": "Controllo sibilanti S/T pulito post-EQ",
+              "parameters": [
+                { "name": "Range / Filter", "value": "Split / Peak", "safe_range": "Split / Peak", "classification": "FIXED" },
+                { "name": "Frequency", "value": "6.8 kHz", "safe_range": "6.0 - 7.8 kHz", "classification": "SOURCE_DEPENDENT" },
+                { "name": "Threshold", "value": "Tarare su meter", "safe_range": "-30 to -18 dB", "classification": "SOURCE_DEPENDENT", "target_meter": "3-5 dB GR sulle S forti" },
+                { "name": "Max Reduction", "value": "-6.0 dB", "safe_range": "-5 to -7 dB", "classification": "FIXED" }
+              ]
+            },
+            {
+              "slot_order": 7,
+              "stage": "S4_CHARACTER",
+              "plugin_id": "klanghelm-ivgi2",
+              "plugin_name": "Klanghelm IVGI2",
+              "logic_menu_path": "Audio Units > Klanghelm > IVGI2",
+              "role": "Calore console analogico per legare la voce alle chitarre crunch",
+              "parameters": [
+                { "name": "TRIM", "value": "Calibrare a 0 dBVU", "safe_range": "-6 to +6 dB", "classification": "SOURCE_DEPENDENT", "target_meter": "VU meter attorno a 0 dBVU (-18 dBFS)" },
+                { "name": "DRIVE", "value": "2.5", "safe_range": "2.0 - 3.2", "classification": "TASTE" },
+                { "name": "ASYM MIX", "value": "6.5", "safe_range": "6.0 - 7.5", "classification": "FIXED" },
+                { "name": "RESPONSE", "value": "+0.25 (HF+)", "safe_range": "+0.1 to +0.4", "classification": "TASTE" }
+              ]
+            }
+          ],
+          "sends": [
+            { "aux_id": "AUX_A2_SLAP_ROOM", "send_level_db": "-12 dB", "mode": "Post-Fader", "classification": "TASTE", "notes": "Spazio primario A1: colla fisica stile Blink-182" },
+            { "aux_id": "AUX_A1_VOCAL_PLATE", "send_level_db": "-18 dB", "mode": "Post-Fader", "classification": "TASTE", "notes": "Sottile alone da studio" },
+            { "aux_id": "AUX_A3_BPM_DELAY", "send_level_db": "-20 dB", "mode": "Post-Fader", "classification": "TASTE", "notes": "Soprattutto nei ritornelli" },
+            { "aux_id": "AUX_A4_THROW_DELAY", "send_level_db": "-8 dB (solo parole finali)", "mode": "Automated Throw", "classification": "TASTE" }
+          ]
+        }
+      ],
+      "troubleshooting": [
+        { "symptom": "Voce nasale", "diagnosis": "Accumulo risonante nella banda 1.0-1.4 kHz", "actions": ["Scava 1.0-1.4 kHz di -2.5/-4 dB (Q 3.5) in Channel EQ (S1).", "Sposta il boost di TDR Nova Band II da 3.0 kHz a 3.8 kHz."] },
+        { "symptom": "Voce aspra o pungente sugli acuti", "diagnosis": "Picco dinamico 3.0-4.2 kHz non abbastanza domato", "actions": ["Abbassa la Threshold di TDR Nova Band III (3.5-4.2 kHz) fino a -4/-5 dB GR.", "Riporta IVGI2 RESPONSE verso 0.0 (neutro)."] },
+        { "symptom": "Voce sepolta dietro le chitarre", "diagnosis": "Compressione troppo morbida o troppo riverbero", "actions": ["Abbassa la Threshold di Studio FET di -2 dB (target 5-7 dB GR) e accorcia Attack a 4 ms.", "Riduci il send verso Aux Plate di 3-4 dB e aggiungi un dip dinamico sidechain di -2 dB a 2.5 kHz sul Guitar Bus."] },
+        { "symptom": "Sibilanti taglienti", "diagnosis": "Compressione seriale amplifica le S non pre-attenuate", "actions": ["Inserisci un secondo DeEsser 2 PRIMA di Studio FET (2-3 dB GR).", "Usa Filter Solo su DeEsser 2 (S5) tra 5.5 e 8.5 kHz e porta la GR a 5-7 dB."] },
+        { "symptom": "Voce sottile senza corpo", "diagnosis": "HPF o taglio 250 Hz troppo aggressivi", "actions": ["Abbassa l'HPF di Channel EQ da 90 Hz a 75-80 Hz.", "Riduci il taglio a 260 Hz di +1.5 dB e sposta IVGI2 RESPONSE a -0.2 (LF+)."] }
+      ]
+    },
+    {
+      "id": "A2_modern_punchy",
+      "name": "Modern Punchy Radio-Ready Lead",
+      "intensity": "modern_punchy",
+      "reference_artists": ["All Time Low", "Neck Deep", "Zakk Cervini / Andrew Wade"],
+      "sonic_goal": "Standard radio/streaming moderno: voce inchiodata al centro sopra muri di chitarre, compressione seriale 1176→LA-2A serrata, presenza pulita e aria cristallina.",
+      "logic_architecture": "Traccia Audio Mono (Lead) → Vocal Summing Stack Master (Studio VCA + Limiter) + 5 Aux Sends (Plate ducked, Slap/Room, 1/8 Delay ducked, Throw, Parallel Doubler/Air).",
+      "tracking_discipline": "Clip-gain parola per parola (±1.5 dB) e attenuazione respiri -6/-9 dB prima dello Slot 1.",
+      "bpm_dependent_rules": [
+        "Pre-Delay Plate (Aux 1): 7500 / BPM ms (35-50 ms) con decay 1.2-1.6 s oltre i 160 BPM.",
+        "Delay Stereo (Aux 3): Sync 1/8 o 1/8 Dotted con sidechain ducking di 4-6 dB dalla voce dry.",
+        "Release Studio FET: 35-55 ms per recupero immediato su metriche pop punk veloci."
+      ],
+      "channels": [
+        {
+          "strip_id": "A2_lead_track",
+          "strip_name": "VOX LEAD — Modern Punchy",
+          "logic_track_type": "audio_track",
+          "panning": "Center (0)",
+          "gain_staging_target": "-18 dBFS RMS / picchi -10 dBFS prima dello Slot 1",
+          "slots": [
+            {
+              "slot_order": 0,
+              "stage": "S0_PREP",
+              "plugin_id": "manual-clip-gain",
+              "plugin_name": "Logic Region Gain (Clip-Gain)",
+              "logic_menu_path": "Region Inspector > Gain",
+              "role": "Livellamento chirurgico parola per parola",
+              "parameters": [
+                { "name": "Input RMS Target", "value": "-18 dBFS (±1.5 dB)", "safe_range": "-19 to -16 dBFS", "classification": "SOURCE_DEPENDENT", "target_meter": "Picchi a -10 dBFS" },
+                { "name": "Breath Attenuation", "value": "-7 dB", "safe_range": "-9 to -6 dB", "classification": "TASTE" }
+              ]
+            },
+            {
+              "slot_order": 1,
+              "stage": "S1_CLEANUP",
+              "plugin_id": "auburn-graillon",
+              "plugin_name": "Auburn Sounds Graillon 2 (Free)",
+              "logic_menu_path": "Audio Units > Auburn Sounds > Graillon 2",
+              "role": "Intonazione pop punk moderna controllata ma naturale",
+              "free_edition_guard": "Usa SOLO Pitch Correction. PTM e Bitcrusher sono disabilitati nella Free.",
+              "parameters": [
+                { "name": "Scale Keyboard", "value": "Tonalità del brano", "safe_range": "Tonalità brano", "classification": "SOURCE_DEPENDENT" },
+                { "name": "Correction", "value": "65%", "safe_range": "55% - 75%", "classification": "TASTE" },
+                { "name": "Smooth", "value": "20 ms", "safe_range": "15 - 25 ms", "classification": "TASTE" },
+                { "name": "Inertia", "value": "30%", "safe_range": "25% - 40%", "classification": "FIXED" },
+                { "name": "Snap Range", "value": "3-4 st", "safe_range": "3 - 4 semitones", "classification": "FIXED" }
+              ]
+            },
+            {
+              "slot_order": 2,
+              "stage": "S1_CLEANUP",
+              "plugin_id": "logic-channel-eq",
+              "plugin_name": "Logic Channel EQ",
+              "logic_menu_path": "EQ > Channel EQ",
+              "role": "HPF pulito e rimozione mud/boxiness pre-compressione",
+              "parameters": [
+                { "name": "HPF", "value": "100 Hz (24 dB/oct)", "safe_range": "95 - 110 Hz", "classification": "SOURCE_DEPENDENT" },
+                { "name": "Mud Cut", "value": "240 Hz, -3.5 dB, Q 2.0", "safe_range": "200-280 Hz, -3.0 to -4.5 dB", "classification": "SOURCE_DEPENDENT" },
+                { "name": "Boxy Cut", "value": "520 Hz, -2.5 dB, Q 2.8", "safe_range": "450-600 Hz, -2.0 to -3.0 dB", "classification": "SOURCE_DEPENDENT" }
+              ]
+            },
+            {
+              "slot_order": 3,
+              "stage": "S1_CLEANUP",
+              "plugin_id": "logic-deesser-2",
+              "plugin_name": "Logic DeEsser 2 (Pre-Comp)",
+              "logic_menu_path": "Dynamics > DeEsser 2",
+              "role": "Pre-de-essing leggero per evitare che l'1176 pompi sulle S",
+              "parameters": [
+                { "name": "Range / Filter", "value": "Split / Peak", "safe_range": "Split / Peak", "classification": "FIXED" },
+                { "name": "Frequency", "value": "6.8 kHz", "safe_range": "6.0 - 7.8 kHz", "classification": "SOURCE_DEPENDENT" },
+                { "name": "Threshold", "value": "Tarare su meter", "safe_range": "-28 to -16 dB", "classification": "SOURCE_DEPENDENT", "target_meter": "2-3 dB GR solo sulle S più dure" }
+              ]
+            },
+            {
+              "slot_order": 4,
+              "stage": "S3_DYNAMICS",
+              "plugin_id": "logic-compressor",
+              "plugin_name": "Logic Compressor (Studio FET — 1176)",
+              "logic_menu_path": "Dynamics > Compressor",
+              "role": "Serial Comp 1: pinna i picchi istantaneamente per tenuta frontale",
+              "parameters": [
+                { "name": "Circuit Model", "value": "Studio FET", "safe_range": "Studio FET", "classification": "FIXED" },
+                { "name": "Auto Gain", "value": "Off", "safe_range": "Off", "classification": "FIXED" },
+                { "name": "Ratio", "value": "8:1", "safe_range": "4:1 - 8:1", "classification": "FIXED" },
+                { "name": "Attack", "value": "3.0 ms", "safe_range": "2.0 - 4.5 ms", "classification": "FIXED" },
+                { "name": "Release", "value": "45 ms", "safe_range": "35 - 55 ms", "classification": "FIXED" },
+                { "name": "Threshold", "value": "Tarare su meter", "safe_range": "-26 to -15 dB", "classification": "SOURCE_DEPENDENT", "target_meter": "5-8 dB GR sui picchi forti" },
+                { "name": "Distortion", "value": "Soft", "safe_range": "Off / Soft", "classification": "FIXED" }
+              ]
+            },
+            {
+              "slot_order": 5,
+              "stage": "S3_DYNAMICS",
+              "plugin_id": "logic-compressor",
+              "plugin_name": "Logic Compressor (Vintage Opto — LA-2A)",
+              "logic_menu_path": "Dynamics > Compressor",
+              "role": "Serial Comp 2: livellamento ottico continuo per voce sempre in faccia",
+              "parameters": [
+                { "name": "Circuit Model", "value": "Vintage Opto", "safe_range": "Vintage Opto", "classification": "FIXED" },
+                { "name": "Auto Gain", "value": "Off", "safe_range": "Off", "classification": "FIXED" },
+                { "name": "Ratio", "value": "3.5:1", "safe_range": "3:1 - 4:1", "classification": "FIXED" },
+                { "name": "Attack / Release", "value": "12 ms / Auto (o 140 ms)", "safe_range": "10-15 ms / Auto", "classification": "FIXED" },
+                { "name": "Side Chain HPF", "value": "120 Hz ON", "safe_range": "100 - 140 Hz", "classification": "FIXED" },
+                { "name": "Threshold", "value": "Tarare su meter", "safe_range": "-24 to -14 dB", "classification": "SOURCE_DEPENDENT", "target_meter": "4-6 dB GR continua sui ritornelli" }
+              ]
+            },
+            {
+              "slot_order": 6,
+              "stage": "S5_DYNAMIC_EQ_DEESS",
+              "plugin_id": "tdr-nova",
+              "plugin_name": "TDR Nova",
+              "logic_menu_path": "Audio Units > Tokyo Dawn Labs > TDR Nova",
+              "role": "Controllo dinamico gola 2.4-3.6 kHz + lift presenza 5 kHz + Air Shelf cristallina",
+              "open_format_ref": "presets/open_format/tdr_nova/A2_vocal_clean_modern.xml",
+              "parameters": [
+                { "name": "Band I (Dyn Proximity)", "value": "220 Hz Bell, Q 1.6, Gain 0 dB, Dyn ON, Ratio 3:1, Atk 10 ms, Rel 80 ms", "safe_range": "200-250 Hz, -2 to -3 dB GR", "classification": "SOURCE_DEPENDENT", "target_meter": "-2 a -3 dB GR sui bassi di prossimità" },
+                { "name": "Band II (Dyn Harshness)", "value": "3.0 kHz Bell, Q 3.0, Gain -1.0 dB, Dyn ON, Ratio 3.5:1, Atk 3 ms, Rel 50 ms", "safe_range": "2.4-3.6 kHz, -2 to -4 dB GR", "classification": "SOURCE_DEPENDENT", "target_meter": "-2 a -4 dB GR sugli acuti spinti" },
+                { "name": "Band III (Presence Lift)", "value": "5.0 kHz Bell, Q 1.2, Gain +2.5 dB, Dyn OFF", "safe_range": "4.5-5.5 kHz, +2.0 to +3.0 dB", "classification": "TASTE" },
+                { "name": "Band IV (Modern Air)", "value": "11.5 kHz High S, Q 0.7, Gain +3.5 dB, Dyn OFF", "safe_range": "11-12.5 kHz, +3.0 to +4.5 dB", "classification": "TASTE" }
+              ]
+            },
+            {
+              "slot_order": 7,
+              "stage": "S5_DYNAMIC_EQ_DEESS",
+              "plugin_id": "logic-deesser-2",
+              "plugin_name": "Logic DeEsser 2 (Post-EQ)",
+              "logic_menu_path": "Dynamics > DeEsser 2",
+              "role": "De-essing finale dopo l'Air Shelf",
+              "parameters": [
+                { "name": "Range / Filter", "value": "Split / Low-Pass (Shelf)", "safe_range": "Split / Peak o Shelf", "classification": "FIXED" },
+                { "name": "Frequency", "value": "7.2 kHz", "safe_range": "6.5 - 8.5 kHz", "classification": "SOURCE_DEPENDENT" },
+                { "name": "Threshold", "value": "Tarare su meter", "safe_range": "-30 to -16 dB", "classification": "SOURCE_DEPENDENT", "target_meter": "3-5 dB GR" },
+                { "name": "Max Reduction", "value": "-7.0 dB", "safe_range": "-6 to -8 dB", "classification": "FIXED" }
+              ]
+            },
+            {
+              "slot_order": 8,
+              "stage": "S4_CHARACTER",
+              "plugin_id": "klanghelm-ivgi2",
+              "plugin_name": "Klanghelm IVGI2",
+              "logic_menu_path": "Audio Units > Klanghelm > IVGI2",
+              "role": "Saturazione armonica brillante su medio-alti per incollare la voce sopra le chitarre",
+              "fallback_alternative": {
+                "plugin_id": "voxengo-tubeamp",
+                "plugin_name": "Voxengo Tube Amp",
+                "logic_menu_path": "Audio Units > Voxengo > Tube Amp",
+                "quick_settings": "Mode 1, Drive +3.5 dB, Bias 35%, LP Freq 14 kHz, Dry Mix 70%"
+              },
+              "parameters": [
+                { "name": "TRIM", "value": "0 dBVU", "safe_range": "-6 to +6 dB", "classification": "SOURCE_DEPENDENT", "target_meter": "VU vicino a 0 dBVU" },
+                { "name": "DRIVE", "value": "3.2", "safe_range": "2.8 - 4.0", "classification": "TASTE" },
+                { "name": "ASYM MIX", "value": "7.5", "safe_range": "7.0 - 8.5", "classification": "FIXED" },
+                { "name": "RESPONSE", "value": "+0.45 (HF+)", "safe_range": "+0.3 to +0.6", "classification": "TASTE" }
+              ]
+            }
+          ],
+          "sends": [
+            { "aux_id": "AUX_A1_VOCAL_PLATE", "send_level_db": "-14 dB", "mode": "Post-Fader", "classification": "TASTE" },
+            { "aux_id": "AUX_A2_SLAP_ROOM", "send_level_db": "-13 dB", "mode": "Post-Fader", "classification": "TASTE" },
+            { "aux_id": "AUX_A3_BPM_DELAY", "send_level_db": "-16 dB", "mode": "Post-Fader", "classification": "TASTE" },
+            { "aux_id": "AUX_A4_THROW_DELAY", "send_level_db": "-6 dB (parole finali)", "mode": "Automated Throw", "classification": "TASTE" },
+            { "aux_id": "AUX_A5_PARALLEL_DOUBLER_AIR", "send_level_db": "-20 dB (+3 dB nei ritornelli)", "mode": "Post-Fader", "classification": "TASTE" }
+          ]
+        }
+      ],
+      "troubleshooting": [
+        { "symptom": "Voce nasale", "diagnosis": "Eccesso tra 900 Hz e 1.5 kHz", "actions": ["Taglia 1.1-1.4 kHz di -3 dB (Q 4.0) in Channel EQ (S1).", "Verifica che TDR Nova Band III sia a 4.8-5.5 kHz e non a 1.5-2.0 kHz."] },
+        { "symptom": "Voce aspra nei ritornelli", "diagnosis": "Accumulo 2.5-3.8 kHz o saturazione eccessiva", "actions": ["Porta la GR di TDR Nova Band II a -4/-6 dB.", "Imposta Studio FET Distortion su Off e abbassa IVGI2 RESPONSE da +0.45 a +0.15."] },
+        { "symptom": "Voce sepolta nel muro di chitarre", "diagnosis": "Troppa dinamica residua o chitarre che mascherano i 3 kHz", "actions": ["Spingi Studio FET a 7-9 dB GR e Vintage Opto a 5-7 dB GR.", "Attiva il dip dinamico sidechain su TDR Nova del Rhythm Guitar Bus a 2.5-3.2 kHz (-2.5 dB GR)."] },
+        { "symptom": "Sibilanti eccessive", "diagnosis": "Air Shelf a 11.5 kHz tira su la coda delle S", "actions": ["Sposta Band IV di TDR Nova da 11.5 kHz a 13.5 kHz.", "Porta il DeEsser 2 post-EQ a 5-7 dB GR."] },
+        { "symptom": "Voce sottile", "diagnosis": "HPF 100 Hz + tagli bassi troppo profondi", "actions": ["Abbassa l'HPF a 85 Hz.", "Aggiungi +1.5 dB a 180 Hz (Q 1.0) DOPO Vintage Opto così il corpo non viene ricompresso."] }
+      ]
+    },
+    {
+      "id": "A3_hyper_modern_bright",
+      "name": "Hyper-Modern Bright & Glossy Lead",
+      "intensity": "aggressive_easycore",
+      "reference_artists": ["NASKA", "Wel", "Travis Barker / Zakk Cervini Modern Pop-Punk"],
+      "sonic_goal": "Voce commerciale iper-brillante, pitch serrato, densità frontale da streaming moderno, eccitazione armonica sulle alte e apertura stereo esplosiva nei ritornelli.",
+      "logic_architecture": "Traccia Audio Mono (Lead) → Vocal Summing Stack Master (TDR Kotelnikov + Limiter) + 5 Aux Sends con Aux 5 Parallel Doubler/Air spinto nei ritornelli.",
+      "tracking_discipline": "Clip-gain rigoroso (±1 dB), attenuazione respiri -9/-12 dB (lascia un respiro netto prima del drop del ritornello).",
+      "bpm_dependent_rules": [
+        "Pre-Delay Plate (Aux 1): 7500 / BPM ms con ducking sidechain -4/-6 dB.",
+        "Delay Stereo (Aux 3): Sync 1/8 o 1/8 Dotted con ducking -5 dB.",
+        "Release Studio FET ultra-veloce (25-40 ms) per densità frontale continua."
+      ],
+      "channels": [
+        {
+          "strip_id": "A3_lead_track",
+          "strip_name": "VOX LEAD — Hyper-Modern Bright",
+          "logic_track_type": "audio_track",
+          "panning": "Center (0)",
+          "gain_staging_target": "-16 dBFS RMS / picchi -8 dBFS prima dello Slot 1",
+          "slots": [
+            {
+              "slot_order": 0,
+              "stage": "S0_PREP",
+              "plugin_id": "manual-clip-gain",
+              "plugin_name": "Logic Region Gain (Clip-Gain)",
+              "logic_menu_path": "Region Inspector > Gain",
+              "role": "Livellamento ultra-stretto sillaba per sillaba",
+              "parameters": [
+                { "name": "Input RMS Target", "value": "-16 dBFS (±1 dB)", "safe_range": "-18 to -15 dBFS", "classification": "SOURCE_DEPENDENT", "target_meter": "Picchi a -8 dBFS" }
+              ]
+            },
+            {
+              "slot_order": 1,
+              "stage": "S1_CLEANUP",
+              "plugin_id": "auburn-graillon",
+              "plugin_name": "Auburn Sounds Graillon 2 (Free)",
+              "logic_menu_path": "Audio Units > Auburn Sounds > Graillon 2",
+              "role": "Pitch lock moderno stile NASKA / hyper pop-punk",
+              "free_edition_guard": "Usa SOLO Pitch Correction. PTM e Bitcrusher bloccati in Free.",
+              "parameters": [
+                { "name": "Scale Keyboard", "value": "Tonalità del brano", "safe_range": "Tonalità brano", "classification": "SOURCE_DEPENDENT" },
+                { "name": "Correction", "value": "88%", "safe_range": "80% - 95%", "classification": "TASTE" },
+                { "name": "Smooth", "value": "8 ms", "safe_range": "5 - 12 ms", "classification": "TASTE" },
+                { "name": "Inertia", "value": "18%", "safe_range": "15% - 22%", "classification": "FIXED" },
+                { "name": "Snap Range", "value": "4-6 st", "safe_range": "4 - 6 semitones", "classification": "FIXED" }
+              ]
+            },
+            {
+              "slot_order": 2,
+              "stage": "S1_CLEANUP",
+              "plugin_id": "logic-channel-eq",
+              "plugin_name": "Logic Channel EQ",
+              "logic_menu_path": "EQ > Channel EQ",
+              "role": "Pulizia profonda medio-bassi per lasciare spazio a sub/808 e cassa",
+              "parameters": [
+                { "name": "HPF", "value": "115 Hz (24 dB/oct)", "safe_range": "105 - 125 Hz", "classification": "SOURCE_DEPENDENT" },
+                { "name": "Low-Mid Cleanout", "value": "280 Hz, -4.0 dB, Q 1.8", "safe_range": "220-350 Hz, -3.5 to -5.0 dB", "classification": "SOURCE_DEPENDENT" },
+                { "name": "Boxiness Notch", "value": "650 Hz, -2.5 dB, Q 3.0", "safe_range": "550-750 Hz, -2.0 to -3.5 dB", "classification": "SOURCE_DEPENDENT" }
+              ]
+            },
+            {
+              "slot_order": 3,
+              "stage": "S1_CLEANUP",
+              "plugin_id": "logic-deesser-2",
+              "plugin_name": "Logic DeEsser 2 (Pre-Comp)",
+              "logic_menu_path": "Dynamics > DeEsser 2",
+              "role": "Pre-de-essing obbligatorio prima di compressione spinta ed Exciter",
+              "parameters": [
+                { "name": "Range / Filter", "value": "Split / Peak", "safe_range": "Split / Peak", "classification": "FIXED" },
+                { "name": "Frequency", "value": "7.0 kHz", "safe_range": "6.0 - 8.0 kHz", "classification": "SOURCE_DEPENDENT" },
+                { "name": "Threshold", "value": "Tarare su meter", "safe_range": "-28 to -16 dB", "classification": "SOURCE_DEPENDENT", "target_meter": "3-4 dB GR" }
+              ]
+            },
+            {
+              "slot_order": 4,
+              "stage": "S3_DYNAMICS",
+              "plugin_id": "logic-compressor",
+              "plugin_name": "Logic Compressor (Studio FET — 1176)",
+              "logic_menu_path": "Dynamics > Compressor",
+              "role": "Serial Comp 1: clamp rapidissimo da pop-punk iper-moderno",
+              "parameters": [
+                { "name": "Circuit Model", "value": "Studio FET", "safe_range": "Studio FET", "classification": "FIXED" },
+                { "name": "Auto Gain", "value": "Off", "safe_range": "Off", "classification": "FIXED" },
+                { "name": "Ratio", "value": "10:1", "safe_range": "8:1 - 12:1", "classification": "FIXED" },
+                { "name": "Attack", "value": "1.5 ms", "safe_range": "1.0 - 2.5 ms", "classification": "FIXED" },
+                { "name": "Release", "value": "30 ms", "safe_range": "25 - 40 ms", "classification": "FIXED" },
+                { "name": "Threshold", "value": "Tarare su meter", "safe_range": "-28 to -16 dB", "classification": "SOURCE_DEPENDENT", "target_meter": "7-10 dB GR sui picchi di ritornello" },
+                { "name": "Distortion", "value": "Soft", "safe_range": "Soft", "classification": "FIXED" }
+              ]
+            },
+            {
+              "slot_order": 5,
+              "stage": "S3_DYNAMICS",
+              "plugin_id": "tdr-molotok",
+              "plugin_name": "TDR Molotok",
+              "logic_menu_path": "Audio Units > Tokyo Dawn Labs > TDR Molotok",
+              "role": "Serial Comp 2: densità e presenza frontale colorata",
+              "fallback_alternative": {
+                "plugin_id": "logic-compressor",
+                "plugin_name": "Logic Compressor (Vintage Opto)",
+                "logic_menu_path": "Dynamics > Compressor",
+                "quick_settings": "Ratio 4:1, Atk 10 ms, Rel Auto, SC HPF 130 Hz, 4-6 dB GR"
+              },
+              "parameters": [
+                { "name": "Mode (α-β-σ)", "value": "Beta (o Sigma per più spinta)", "safe_range": "Beta / Sigma", "classification": "TASTE" },
+                { "name": "SC HP", "value": "130 Hz ON", "safe_range": "120 - 150 Hz", "classification": "FIXED" },
+                { "name": "RATIO", "value": "3.0:1", "safe_range": "2.5:1 - 4.0:1", "classification": "FIXED" },
+                { "name": "ATTACK / RELEASE", "value": "12 ms / 80 ms", "safe_range": "10-15 ms / 60-100 ms", "classification": "FIXED" },
+                { "name": "THRESHOLD", "value": "Tarare su meter", "safe_range": "-26 to -14 dB", "classification": "SOURCE_DEPENDENT", "target_meter": "4-6 dB GR costante" }
+              ]
+            },
+            {
+              "slot_order": 6,
+              "stage": "S5_DYNAMIC_EQ_DEESS",
+              "plugin_id": "tdr-nova",
+              "plugin_name": "TDR Nova",
+              "logic_menu_path": "Audio Units > Tokyo Dawn Labs > TDR Nova",
+              "role": "Clamping dinamico 2.5-3.8 kHz + brillantezza moderna 5.5 kHz e Air Shelf +5 dB",
+              "open_format_ref": "presets/open_format/tdr_nova/A3_vocal_clean_hypermodern.xml",
+              "parameters": [
+                { "name": "Band I (Dyn Upper-Bass)", "value": "200 Hz Bell, Q 1.5, Gain 0 dB, Dyn ON, Ratio 3:1, Atk 8 ms, Rel 70 ms", "safe_range": "180-230 Hz, -2.5 dB GR", "classification": "SOURCE_DEPENDENT" },
+                { "name": "Band II (Dyn Harshness Clamp)", "value": "3.2 kHz Bell, Q 2.8, Gain -1.5 dB, Dyn ON, Ratio 4:1, Atk 2 ms, Rel 45 ms", "safe_range": "2.5-3.8 kHz, -3 to -5 dB GR", "classification": "SOURCE_DEPENDENT", "target_meter": "-3 a -5 dB GR sui ritornelli" },
+                { "name": "Band III (Modern Clarity)", "value": "5.5 kHz Bell, Q 1.4, Gain +2.5 dB, Dyn OFF", "safe_range": "5.0-6.0 kHz, +2.0 to +3.0 dB", "classification": "TASTE" },
+                { "name": "Band IV (Glossy Air Shelf)", "value": "11 kHz High S, Q 0.65, Gain +5.0 dB, Dyn OFF", "safe_range": "10-12 kHz, +4.0 to +6.0 dB", "classification": "TASTE" }
+              ]
+            },
+            {
+              "slot_order": 7,
+              "stage": "S2_TONE_AMP",
+              "plugin_id": "auburn-couture",
+              "plugin_name": "Auburn Sounds Couture (Free)",
+              "logic_menu_path": "Audio Units > Auburn Sounds > Couture",
+              "role": "Ripristino nitidezza consonanti dopo il clamp aggressivo dell'1176",
+              "optional": true,
+              "free_edition_guard": "Usa SOLO SHARPEN/DRY. Il modulo Saturation è a pagamento.",
+              "parameters": [
+                { "name": "SHARPEN", "value": "+14% (x1)", "safe_range": "+10% to +18%", "classification": "TASTE" },
+                { "name": "DETECTOR", "value": "Human", "safe_range": "Human / Flat", "classification": "FIXED" },
+                { "name": "DRY", "value": "50%", "safe_range": "40% - 60%", "classification": "TASTE" }
+              ]
+            },
+            {
+              "slot_order": 8,
+              "stage": "S4_CHARACTER",
+              "plugin_id": "logic-phat-fx",
+              "plugin_name": "Logic Phat FX (Solo Exciter + Soft Sat)",
+              "logic_menu_path": "Multi Effects > Phat FX",
+              "role": "Alone armonico lucido stile Zakk Cervini / NASKA senza EQ tagliente",
+              "parameters": [
+                { "name": "Altri Moduli (Filter/Mod/Bass/Comp)", "value": "Tutti OFF", "safe_range": "OFF", "classification": "FIXED" },
+                { "name": "Distortion Unit 1 (Exciter)", "value": "20%", "safe_range": "15% - 25%", "classification": "TASTE" },
+                { "name": "Distortion Unit 2 (Soft Saturation)", "value": "12%", "safe_range": "10% - 15%", "classification": "TASTE" },
+                { "name": "Master Mix / Soft Limit", "value": "Mix 30% / Soft Limit OFF", "safe_range": "Mix 25% - 35%", "classification": "TASTE" }
+              ]
+            },
+            {
+              "slot_order": 9,
+              "stage": "S5_DYNAMIC_EQ_DEESS",
+              "plugin_id": "logic-deesser-2",
+              "plugin_name": "Logic DeEsser 2 (Post-Exciter)",
+              "logic_menu_path": "Dynamics > DeEsser 2",
+              "role": "Controlla le nuove sibilanti generate da Air Shelf + Exciter",
+              "parameters": [
+                { "name": "Range / Filter", "value": "Split / Low-Pass (Shelf)", "safe_range": "Split / Peak o Shelf", "classification": "FIXED" },
+                { "name": "Frequency", "value": "7.5 kHz", "safe_range": "6.5 - 9.0 kHz", "classification": "SOURCE_DEPENDENT" },
+                { "name": "Threshold", "value": "Tarare su meter", "safe_range": "-30 to -16 dB", "classification": "SOURCE_DEPENDENT", "target_meter": "4-7 dB GR" },
+                { "name": "Max Reduction", "value": "-8.0 dB", "safe_range": "-7 to -9 dB", "classification": "FIXED" }
+              ]
+            }
+          ],
+          "sends": [
+            { "aux_id": "AUX_A5_PARALLEL_DOUBLER_AIR", "send_level_db": "-14 dB (+3 dB nei ritornelli)", "mode": "Post-Fader", "classification": "TASTE", "notes": "Firma sonora A3: larghezza lucente" },
+            { "aux_id": "AUX_A1_VOCAL_PLATE", "send_level_db": "-13 dB", "mode": "Post-Fader", "classification": "TASTE" },
+            { "aux_id": "AUX_A2_SLAP_ROOM", "send_level_db": "-16 dB", "mode": "Post-Fader", "classification": "TASTE" },
+            { "aux_id": "AUX_A3_BPM_DELAY", "send_level_db": "-14 dB", "mode": "Post-Fader", "classification": "TASTE" },
+            { "aux_id": "AUX_A4_THROW_DELAY", "send_level_db": "-4 dB (hook endings)", "mode": "Automated Throw", "classification": "TASTE" }
+          ]
+        }
+      ],
+      "troubleshooting": [
+        { "symptom": "Voce nasale o artefatti da pitch", "diagnosis": "Smooth troppo basso su Graillon 2 o risonanza 1.2 kHz", "actions": ["Alza Graillon 2 Smooth da 8 ms a 12-15 ms.", "Taglia 1.0-1.5 kHz di -3 dB (Q 3.5) in Channel EQ (S1)."] },
+        { "symptom": "Voce aspra/affaticante", "diagnosis": "Exciter + Air Shelf + Couture spingono troppo le alte", "actions": ["Abbassa Phat FX Exciter a 10% e Mix a 20%.", "Disattiva Couture e approfondisci TDR Nova Band II a -5 dB GR."] },
+        { "symptom": "Voce sepolta nei ritornelli densi", "diagnosis": "Riverberi/delay non abbastanza duckati o picchi non bloccati", "actions": ["Spingi Studio FET a 9-11 dB GR e verifica ducking -5 dB su Aux 1 e Aux 3.", "Aumenta TDR Nova Band III (5.5 kHz) di +1.5 dB."] },
+        { "symptom": "Sibilanti esplosive post-Exciter", "diagnosis": "L'Exciter genera armoniche sopra i 7 kHz sulle S", "actions": ["Assicurati che il DeEsser 2 finale sia DOPO Phat FX con 5-7 dB GR.", "Aggiungi un piccolo boost su Pre-Comp DeEsser 2 (S1) fino a 4-5 dB GR."] },
+        { "symptom": "Voce magra/vuota", "diagnosis": "HPF 115 Hz + Air +5 dB sbilanciano il tilt spettrale", "actions": ["Riporta l'HPF a 95 Hz e riduci il taglio a 280 Hz da -4 a -2.5 dB.", "Abbassa Air Shelf (Band IV) da +5 dB a +3.5 dB."] }
+      ]
+    }
+  ],
+  "shared_buses": [
+    {
+      "strip_id": "BUS_A_VOCAL_MASTER",
+      "strip_name": "VOX LEAD MASTER (Summing Stack)",
+      "logic_track_type": "summing_stack_master",
+      "panning": "Stereo (Center)",
+      "gain_staging_target": "-12 a -10 dBFS RMS nei ritornelli",
+      "slots": [
+        {
+          "slot_order": 1,
+          "stage": "S3_DYNAMICS",
+          "plugin_id": "tdr-kotelnikov",
+          "plugin_name": "TDR Kotelnikov (o Logic Studio VCA)",
+          "logic_menu_path": "Audio Units > Tokyo Dawn Labs > TDR Kotelnikov",
+          "role": "Colla finale trasparente tra Lead e Aux FX instradati nello stack",
+          "fallback_alternative": {
+            "plugin_id": "logic-compressor",
+            "plugin_name": "Logic Compressor (Studio VCA — Focusrite Red 3)",
+            "logic_menu_path": "Dynamics > Compressor",
+            "quick_settings": "Ratio 2:1, Atk 20 ms, Rel 60 ms, Auto Gain Off, 1.5-2.5 dB GR"
+          },
+          "parameters": [
+            { "name": "RATIO", "value": "2.0:1", "safe_range": "1.8:1 - 2.5:1", "classification": "FIXED" },
+            { "name": "PEAK CREST", "value": "6 dB", "safe_range": "4 - 8 dB", "classification": "FIXED" },
+            { "name": "ATTACK / REL PEAK / REL RMS", "value": "15 ms / 30 ms / 120 ms", "safe_range": "10-20 ms / 25-40 ms / 100-150 ms", "classification": "FIXED" },
+            { "name": "SC HP FREQ", "value": "140 Hz", "safe_range": "120 - 160 Hz", "classification": "FIXED" },
+            { "name": "THRESHOLD", "value": "Tarare su meter", "safe_range": "-20 to -10 dB", "classification": "SOURCE_DEPENDENT", "target_meter": "1.5-2.5 dB GR nei ritornelli" }
+          ]
+        },
+        {
+          "slot_order": 2,
+          "stage": "S7_SAFETY_METER",
+          "plugin_id": "logic-limiter",
+          "plugin_name": "Logic Limiter (Precision)",
+          "logic_menu_path": "Dynamics > Limiter",
+          "role": "Safety ceiling sui picchi vocali improvvisi",
+          "parameters": [
+            { "name": "Mode / True Peak", "value": "Precision / True Peak ON", "safe_range": "Precision ON", "classification": "FIXED" },
+            { "name": "Output Level", "value": "-1.0 dBTP", "safe_range": "-1.0 dBTP", "classification": "FIXED" },
+            { "name": "Lookahead / Release", "value": "2.0 ms / 40 ms", "safe_range": "1.5-2.5 ms / 30-50 ms", "classification": "FIXED" },
+            { "name": "Gain", "value": "0 dB", "safe_range": "0 to +2 dB", "classification": "SOURCE_DEPENDENT", "target_meter": "0-2 dB GR solo sui picchi estremi" }
+          ]
+        },
+        {
+          "slot_order": 3,
+          "stage": "S7_SAFETY_METER",
+          "plugin_id": "voxengo-span",
+          "plugin_name": "Voxengo SPAN",
+          "logic_menu_path": "Audio Units > Voxengo > SPAN",
+          "role": "Verifica curva spettrale (Slope 4.5 dB/oct)",
+          "parameters": [
+            { "name": "Slope", "value": "4.5 dB/oct", "safe_range": "4.5 dB/oct", "classification": "FIXED", "target_meter": "Curva fluida 1.5-12 kHz senza picchi isolati >4 dB" }
+          ]
+        },
+        {
+          "slot_order": 4,
+          "stage": "S7_SAFETY_METER",
+          "plugin_id": "voxengo-correlometer",
+          "plugin_name": "Voxengo Correlometer",
+          "logic_menu_path": "Audio Units > Voxengo > Correlometer",
+          "role": "Controllo fase mono con Doubler e FX attivi",
+          "parameters": [
+            { "name": "Target Correlation", "value": ">= +0.50", "safe_range": "+0.45 to +1.0", "classification": "FIXED", "target_meter": "Tutte le bande 200 Hz-10 kHz in verde" }
+          ]
+        }
+      ]
+    },
+    {
+      "strip_id": "BUS_A_DOUBLES_HARMONIES",
+      "strip_name": "VOX DOUBLES & HARMONIES BUS (Pan 65-100% L/R)",
+      "logic_track_type": "sub_bus",
+      "panning": "Tracce pannate 65-100% L/R, Bus Stereo (-9 a -6 dB sotto Lead)",
+      "gain_staging_target": "-18 dBFS RMS; tagliare consonanti S/T/P/K manualmente di -6/-10 dB sulle doppie",
+      "slots": [
+        {
+          "slot_order": 1,
+          "stage": "S1_CLEANUP",
+          "plugin_id": "logic-channel-eq",
+          "plugin_name": "Logic Channel EQ",
+          "logic_menu_path": "EQ > Channel EQ",
+          "role": "Scava spazio per la Lead al centro (HPF alto + LPF + pocket 3 kHz)",
+          "parameters": [
+            { "name": "HPF / LPF", "value": "HPF 220 Hz (24 dB/oct) / LPF 10 kHz (12 dB/oct)", "safe_range": "HPF 180-250 Hz / LPF 9.5-11 kHz", "classification": "FIXED" },
+            { "name": "Lead Pocket Cut", "value": "3.0 kHz, -3.0 dB, Q 1.5", "safe_range": "2.5-3.5 kHz, -2.5 to -3.5 dB", "classification": "SOURCE_DEPENDENT" }
+          ]
+        },
+        {
+          "slot_order": 2,
+          "stage": "S3_DYNAMICS",
+          "plugin_id": "logic-compressor",
+          "plugin_name": "Logic Compressor (Studio FET)",
+          "logic_menu_path": "Dynamics > Compressor",
+          "role": "Inchioda le doppie più strette della Lead così non saltano mai in avanti",
+          "parameters": [
+            { "name": "Circuit / Ratio / Atk / Rel", "value": "Studio FET, 8:1, 2 ms, 40 ms, Auto Gain Off", "safe_range": "8:1, 1-3 ms, 35-50 ms", "classification": "FIXED" },
+            { "name": "Threshold", "value": "Tarare su meter", "safe_range": "-28 to -16 dB", "classification": "SOURCE_DEPENDENT", "target_meter": "8-12 dB GR costante" }
+          ]
+        },
+        {
+          "slot_order": 3,
+          "stage": "S5_DYNAMIC_EQ_DEESS",
+          "plugin_id": "logic-deesser-2",
+          "plugin_name": "Logic DeEsser 2 (Heavy)",
+          "logic_menu_path": "Dynamics > DeEsser 2",
+          "role": "Elimina le sibilanti stereo sdoppiate",
+          "parameters": [
+            { "name": "Range / Filter / Freq", "value": "Split / Low-Pass, 6.5 kHz", "safe_range": "5.5 - 8.0 kHz", "classification": "FIXED" },
+            { "name": "Threshold", "value": "Tarare su meter", "safe_range": "-32 to -18 dB", "classification": "SOURCE_DEPENDENT", "target_meter": "6-10 dB GR" }
+          ]
+        },
+        {
+          "slot_order": 4,
+          "stage": "S6_SPACE_MOD",
+          "plugin_id": "tal-chorus-lx",
+          "plugin_name": "TAL-Chorus-LX (Solo su Armonie)",
+          "logic_menu_path": "Audio Units > TAL-Togu Audio Line > TAL-Chorus-LX",
+          "role": "Colla stereo vellutata per cori e armonie",
+          "optional": true,
+          "parameters": [
+            { "name": "Mode / Dry-Wet", "value": "Mode I / Wet 25%", "safe_range": "Mode I, 20% - 30%", "classification": "TASTE" }
+          ]
+        }
+      ]
+    },
+    {
+      "strip_id": "BUS_A_GANG_VOCALS",
+      "strip_name": "GANG VOCALS BUS (Cori Stadio 4-12+ tracce)",
+      "logic_track_type": "sub_bus",
+      "panning": "Tracce distribuite da 80% L a 80% R",
+      "gain_staging_target": "-16 dBFS RMS al bus",
+      "slots": [
+        {
+          "slot_order": 1,
+          "stage": "S1_CLEANUP",
+          "plugin_id": "logic-channel-eq",
+          "plugin_name": "Logic Channel EQ",
+          "logic_menu_path": "EQ > Channel EQ",
+          "role": "Taglio aggressivo basse per coro pulito dietro la Lead",
+          "parameters": [
+            { "name": "HPF / LPF", "value": "HPF 320 Hz (24 dB/oct) / LPF 9 kHz (12 dB/oct)", "safe_range": "HPF 300-350 Hz / LPF 8.5-10 kHz", "classification": "FIXED" },
+            { "name": "Mud Scoop", "value": "520 Hz, -3.0 dB, Q 1.5", "safe_range": "450-600 Hz, -2.5 to -4.0 dB", "classification": "SOURCE_DEPENDENT" }
+          ]
+        },
+        {
+          "slot_order": 2,
+          "stage": "S3_DYNAMICS",
+          "plugin_id": "logic-compressor",
+          "plugin_name": "Logic Compressor (Studio FET — Crowd Block)",
+          "logic_menu_path": "Dynamics > Compressor",
+          "role": "Fonde i cori in un unico muro da stadio compatto",
+          "parameters": [
+            { "name": "Circuit / Ratio / Atk / Rel", "value": "Studio FET, 12:1, 1 ms, 40 ms, Auto Gain Off", "safe_range": "10:1-20:1, 1 ms, 35-50 ms", "classification": "FIXED" },
+            { "name": "Threshold", "value": "Tarare su meter", "safe_range": "-30 to -18 dB", "classification": "SOURCE_DEPENDENT", "target_meter": "10-14 dB GR" }
+          ]
+        },
+        {
+          "slot_order": 3,
+          "stage": "S5_DYNAMIC_EQ_DEESS",
+          "plugin_id": "tdr-nova",
+          "plugin_name": "TDR Nova",
+          "logic_menu_path": "Audio Units > Tokyo Dawn Labs > TDR Nova",
+          "role": "Doma l'asprezza da urlo corale sui 2.2-3.5 kHz",
+          "parameters": [
+            { "name": "Band II (Dyn Crowd Harsh)", "value": "2.8 kHz Bell, Q 2.0, Dyn ON, Ratio 3.5:1", "safe_range": "2.2-3.5 kHz, -3 to -5 dB GR", "classification": "SOURCE_DEPENDENT", "target_meter": "-3 a -5 dB GR" }
+          ]
+        },
+        {
+          "slot_order": 4,
+          "stage": "S4_CHARACTER",
+          "plugin_id": "voxengo-tubeamp",
+          "plugin_name": "Voxengo Tube Amp",
+          "logic_menu_path": "Audio Units > Voxengo > Tube Amp",
+          "role": "Coesione rock ed energia armonica sui cori",
+          "parameters": [
+            { "name": "Mode / Drive / Bias / LP / Dry Mix", "value": "Mode 1, Drive +4 dB, Bias 45%, LP 9 kHz, Dry Mix 50%", "safe_range": "Drive +3 to +6 dB, Dry 40-60%", "classification": "TASTE" }
+          ]
+        }
+      ],
+      "sends": [
+        { "aux_id": "AUX_A2_SLAP_ROOM", "send_level_db": "-8 dB", "mode": "Post-Fader", "classification": "TASTE", "notes": "Spinge i cori fisicamente dietro la voce Lead" }
+      ]
+    }
+  ],
+  "shared_aux_sends": [
+    {
+      "aux_id": "AUX_A1_VOCAL_PLATE",
+      "aux_name": "FX_VOX_PLATE (Vocal Plate Ducked)",
+      "purpose": "Alone da studio lucido che si apre solo negli spazi tra le parole",
+      "output_routing": "Invia a VOX LEAD MASTER (o Stereo Out)",
+      "default_fader_blend": "0 dB (dosare tramite Send della Lead)",
+      "slots": [
+        {
+          "slot_order": 1,
+          "stage": "S6_SPACE_MOD",
+          "plugin_id": "dragonfly-plate",
+          "plugin_name": "Dragonfly Plate Reverb",
+          "logic_menu_path": "Audio Units > Michael Willis > Dragonfly Plate Reverb",
+          "role": "Riverbero plate principale 100% Wet",
+          "fallback_alternative": {
+            "plugin_id": "tal-reverb-4",
+            "plugin_name": "TAL-Reverb-4",
+            "logic_menu_path": "Audio Units > TAL-Togu Audio Line > TAL-Reverb-4",
+            "quick_settings": "Dry 0%, Wet 100%, Delay 40 ms, Size 0.55, Low Cut 380 Hz, High Cut 7 kHz"
+          },
+          "parameters": [
+            { "name": "Dry / Wet", "value": "0% / 100%", "safe_range": "0% / 100%", "classification": "FIXED" },
+            { "name": "Predelay", "value": "42 ms", "safe_range": "35 - 55 ms", "classification": "TASTE", "bpm_formula": "7500 / BPM (1/32 note)" },
+            { "name": "Decay", "value": "1.4 s", "safe_range": "1.2 - 1.6 s (>160 BPM) / 1.8 - 2.2 s (<150 BPM)", "classification": "TASTE" },
+            { "name": "Low Cut / High Cut / Dampen", "value": "350 Hz / 7.5 kHz / 5.0 kHz", "safe_range": "LC 300-400 Hz, HC 6.5-8 kHz", "classification": "FIXED" }
+          ]
+        },
+        {
+          "slot_order": 2,
+          "stage": "S1_CLEANUP",
+          "plugin_id": "logic-channel-eq",
+          "plugin_name": "Logic Channel EQ (Abbey Road Return)",
+          "logic_menu_path": "EQ > Channel EQ",
+          "role": "Pulizia ritorno riverbero per non impastare voce e medi",
+          "parameters": [
+            { "name": "HPF / LPF", "value": "HPF 400 Hz (18 dB/oct) / LPF 7.0 kHz (12 dB/oct)", "safe_range": "HPF 350-450 Hz / LPF 6.5-8 kHz", "classification": "FIXED" },
+            { "name": "Mid Dip", "value": "2.2 kHz, -2.0 dB, Q 1.2", "safe_range": "1.8-2.5 kHz, -1.5 to -2.5 dB", "classification": "FIXED" }
+          ]
+        },
+        {
+          "slot_order": 3,
+          "stage": "S3_DYNAMICS",
+          "plugin_id": "logic-compressor",
+          "plugin_name": "Logic Compressor (Platinum Digital — Sidechain Ducker)",
+          "logic_menu_path": "Dynamics > Compressor",
+          "role": "Sidechain ducking pilotato dalla Lead Vocal dry",
+          "parameters": [
+            { "name": "Circuit / Sidechain", "value": "Platinum Digital / Ext SC = VOX LEAD", "safe_range": "Platinum Digital", "classification": "FIXED" },
+            { "name": "Ratio / Atk / Rel", "value": "4:1 / 5 ms / 100 ms", "safe_range": "4:1 / 3-6 ms / 80-120 ms", "classification": "FIXED" },
+            { "name": "Threshold", "value": "Tarare su meter", "safe_range": "-35 to -20 dB", "classification": "SOURCE_DEPENDENT", "target_meter": "3-5 dB ducking durante il cantato" }
+          ]
+        }
+      ]
+    },
+    {
+      "aux_id": "AUX_A2_SLAP_ROOM",
+      "aux_name": "FX_VOX_SLAP_ROOM (Tape Slap / Tight Room)",
+      "purpose": "Spessore frontale e colla fisica stile Blink-182 / Eric Valentine",
+      "output_routing": "Invia a VOX LEAD MASTER",
+      "default_fader_blend": "0 dB",
+      "slots": [
+        {
+          "slot_order": 1,
+          "stage": "S6_SPACE_MOD",
+          "plugin_id": "logic-tape-delay",
+          "plugin_name": "Logic Tape Delay (Slapback)",
+          "logic_menu_path": "Delay > Tape Delay",
+          "role": "Slapback corto mono/stretto 100% Wet",
+          "fallback_alternative": {
+            "plugin_id": "dragonfly-room",
+            "plugin_name": "Dragonfly Room Reverb",
+            "logic_menu_path": "Audio Units > Michael Willis > Dragonfly Room Reverb",
+            "quick_settings": "Dry 0%, Wet 100%, Size 12 m, Predelay 20 ms, Decay 0.55 s, LC 250 Hz, HC 5.5 kHz"
+          },
+          "parameters": [
+            { "name": "Dry / Wet", "value": "0% / 100%", "safe_range": "0% / 100%", "classification": "FIXED" },
+            { "name": "Delay Time", "value": "90 ms (Sync Off)", "safe_range": "75 - 115 ms", "classification": "TASTE", "bpm_formula": "Circa 15000 / BPM (1/16)" },
+            { "name": "Feedback / Flutter", "value": "5% / 10%", "safe_range": "0-8% / 5-15%", "classification": "FIXED" },
+            { "name": "Low Cut / High Cut", "value": "300 Hz / 4.0 kHz", "safe_range": "LC 280-350 Hz / HC 3.5-4.5 kHz", "classification": "FIXED" }
+          ]
+        }
+      ]
+    },
+    {
+      "aux_id": "AUX_A3_BPM_DELAY",
+      "aux_name": "FX_VOX_BPM_DELAY (1/8 o Dotted-1/8 Ducked)",
+      "purpose": "Slancio ritmico e profondità stereo sincronizzata al BPM",
+      "output_routing": "Invia a VOX LEAD MASTER",
+      "default_fader_blend": "0 dB",
+      "slots": [
+        {
+          "slot_order": 1,
+          "stage": "S6_SPACE_MOD",
+          "plugin_id": "logic-stereo-delay",
+          "plugin_name": "Logic Stereo Delay",
+          "logic_menu_path": "Delay > Stereo Delay",
+          "role": "Delay stereo sincronizzato e filtrato lo-fi",
+          "parameters": [
+            { "name": "Output Mix L/R", "value": "100% Wet", "safe_range": "100% Wet", "classification": "FIXED" },
+            { "name": "Left / Right Note", "value": "L: 1/8 (o 1/8D), R: 1/8 +3% Deviation (o 1/4)", "safe_range": "1/8 o 1/8D", "classification": "TASTE", "bpm_formula": "1/8 = 30000 / BPM; 1/8D = 45000 / BPM" },
+            { "name": "Feedback / Crossfeed", "value": "22% / 10%", "safe_range": "18% - 28% / 0-15%", "classification": "TASTE" },
+            { "name": "Low Cut / High Cut", "value": "450 Hz / 3.5 kHz", "safe_range": "LC 400-500 Hz / HC 3.2-4.2 kHz", "classification": "FIXED" }
+          ]
+        },
+        {
+          "slot_order": 2,
+          "stage": "S3_DYNAMICS",
+          "plugin_id": "logic-compressor",
+          "plugin_name": "Logic Compressor (Platinum Digital — Sidechain Ducker)",
+          "logic_menu_path": "Dynamics > Compressor",
+          "role": "Ducking 4-6 dB durante il cantato",
+          "parameters": [
+            { "name": "Circuit / Ratio / Atk / Rel", "value": "Platinum Digital, Ext SC Lead, 5:1, 3 ms, 100 ms", "safe_range": "4:1-6:1, 3-5 ms, 80-120 ms", "classification": "FIXED" },
+            { "name": "Threshold", "value": "Tarare su meter", "safe_range": "-35 to -20 dB", "classification": "SOURCE_DEPENDENT", "target_meter": "4-6 dB ducking" }
+          ]
+        }
+      ]
+    },
+    {
+      "aux_id": "AUX_A4_THROW_DELAY",
+      "aux_name": "FX_VOX_THROW (Automated Phrase-End Throw)",
+      "purpose": "Code drammatiche sulle ultime parole di strofa e pre-ritornello",
+      "output_routing": "Invia a VOX LEAD MASTER",
+      "default_fader_blend": "0 dB (automatizzare Send da -∞ a -8/-4 dB solo sull'ultima parola)",
+      "slots": [
+        {
+          "slot_order": 1,
+          "stage": "S6_SPACE_MOD",
+          "plugin_id": "valhalla-freqecho",
+          "plugin_name": "Valhalla FreqEcho",
+          "logic_menu_path": "Audio Units > Valhalla DSP, LLC > ValhallaFreqEcho",
+          "role": "Echo analogico con leggero shimmer detuned",
+          "parameters": [
+            { "name": "MIX", "value": "100%", "safe_range": "100%", "classification": "FIXED" },
+            { "name": "DELAY", "value": "Sync 1/4 (o 1/2 sopra 170 BPM)", "safe_range": "1/4 - 1/2", "classification": "TASTE", "bpm_formula": "1/4 = 60000 / BPM" },
+            { "name": "FEEDBACK", "value": "52%", "safe_range": "45% - 60%", "classification": "TASTE" },
+            { "name": "SHIFT", "value": "+1.0 Hz (o 0.0 Hz pulito)", "safe_range": "0.0 to +1.5 Hz", "classification": "TASTE" },
+            { "name": "LOW CUT / HIGH CUT", "value": "500 Hz / 3.0 kHz", "safe_range": "LC 450-600 Hz / HC 2.5-3.5 kHz", "classification": "FIXED" }
+          ]
+        },
+        {
+          "slot_order": 2,
+          "stage": "S6_SPACE_MOD",
+          "plugin_id": "tal-reverb-4",
+          "plugin_name": "TAL-Reverb-4 (Wash)",
+          "logic_menu_path": "Audio Units > TAL-Togu Audio Line > TAL-Reverb-4",
+          "role": "Sfuma le ripetizioni del throw nel campo stereo",
+          "parameters": [
+            { "name": "Wet / Size / Low Cut / High Cut", "value": "Wet 25%, Size 0.65, LC 500 Hz, HC 4.0 kHz", "safe_range": "Wet 20-35%", "classification": "TASTE" }
+          ]
+        }
+      ]
+    },
+    {
+      "aux_id": "AUX_A5_PARALLEL_DOUBLER_AIR",
+      "aux_name": "FX_VOX_PARALLEL_DOUBLER_AIR (Chorus Width Booster)",
+      "purpose": "Apertura stereo e sheen moderna sopra i 600 Hz (firma A2/A3 nei ritornelli)",
+      "output_routing": "Invia a VOX LEAD MASTER",
+      "default_fader_blend": "0 dB (automatizzare +3 dB sul ritornello)",
+      "slots": [
+        {
+          "slot_order": 1,
+          "stage": "S1_CLEANUP",
+          "plugin_id": "logic-channel-eq",
+          "plugin_name": "Logic Channel EQ (High-Pass & Air)",
+          "logic_menu_path": "EQ > Channel EQ",
+          "role": "Lascia il centro medio-basso 100% intatto e apre solo le alte",
+          "parameters": [
+            { "name": "HPF", "value": "600 Hz (24 dB/oct)", "safe_range": "550 - 700 Hz", "classification": "FIXED" },
+            { "name": "High Shelf", "value": "10 kHz, +4.0 dB", "safe_range": "+3.0 to +5.0 dB", "classification": "TASTE" }
+          ]
+        },
+        {
+          "slot_order": 2,
+          "stage": "S6_SPACE_MOD",
+          "plugin_id": "valhalla-spacemodulator",
+          "plugin_name": "Valhalla SpaceModulator",
+          "logic_menu_path": "Audio Units > Valhalla DSP, LLC > ValhallaSpaceModulator",
+          "role": "Micro-doubler stereo trasparente",
+          "fallback_alternative": {
+            "plugin_id": "tal-chorus-lx",
+            "plugin_name": "TAL-Chorus-LX",
+            "logic_menu_path": "Audio Units > TAL-Togu Audio Line > TAL-Chorus-LX",
+            "quick_settings": "Mode I+II, Dry/Wet 100%, Stereo Width 100%"
+          },
+          "parameters": [
+            { "name": "MODE / MIX", "value": "Doubler / 100%", "safe_range": "Doubler / Symphonic, 100%", "classification": "FIXED" },
+            { "name": "RATE / DEPTH / FEEDBACK", "value": "0.35 Hz / 35% / 0%", "safe_range": "Rate 0.2-0.5 Hz, Depth 25-45%", "classification": "TASTE" }
+          ]
+        },
+        {
+          "slot_order": 3,
+          "stage": "S5_DYNAMIC_EQ_DEESS",
+          "plugin_id": "logic-deesser-2",
+          "plugin_name": "Logic DeEsser 2",
+          "logic_menu_path": "Dynamics > DeEsser 2",
+          "role": "Impedisce all'aria allargata di diventare aspra sulle S",
+          "parameters": [
+            { "name": "Frequency / Target GR", "value": "7.5 kHz, 4-6 dB GR", "safe_range": "6.5 - 8.5 kHz", "classification": "SOURCE_DEPENDENT", "target_meter": "4-6 dB GR" }
+          ]
+        }
+      ]
+    }
+  ],
+  "source_adaptation_guide": [
+    {
+      "source_profile": "Shure SM7B (Dinamico — standard Pop Punk)",
+      "characteristics": "Top-end scuro (>8 kHz), prossimità calda 150-300 Hz, transienti morbidi, sibilanti controllate.",
+      "adjustments": [
+        "Taglia 180-260 Hz leggermente di più (-3.5/-5 dB) in S1.",
+        "Usa Attack un po' più lento su Studio FET (5-10 ms) per preservare l'attacco.",
+        "Aumenta Presence (+2.5/+3.5 dB @ 4-5 kHz) e Air Shelf (+4/+6 dB @ 10-12 kHz) su TDR Nova; spingi IVGI2 RESPONSE a +0.4/+0.6."
+      ]
+    },
+    {
+      "source_profile": "Condensatore LDC Chiaro (Rode NT1-A, AT2020, Lewitt LCT 440)",
+      "characteristics": "Picco brillante 6-10 kHz, sibilanti aggressive, transienti rapidi, meno corpo.",
+      "adjustments": [
+        "Pre-Comp DeEsser 2 obbligatorio in S1 (3-5 dB GR) + eventuale notch -2/-3 dB @ 7-9 kHz.",
+        "Dimezza i boost Air Shelf su TDR Nova (max +1/+2 dB @ 12-14 kHz).",
+        "Preferisci Voxengo Tube Amp (LP 11 kHz) o IVGI2 neutro invece di Phat FX Exciter."
+      ]
+    },
+    {
+      "source_profile": "Stanza non trattata / Bedroom Boxy",
+      "characteristics": "Risonanze 400-800 Hz; compressione pesante tira su il riverbero della stanza.",
+      "adjustments": [
+        "Usa Logic Noise Gate (Reduction -14 dB, mai -∞) + clip-gain manuale sui silenzi.",
+        "Aggiungi un taglio dinamico su TDR Nova a 450-750 Hz (Q 2.5, -3 dB GR).",
+        "Favorisci Tape Slap (Aux 2) e Delay 1/8 duckato (Aux 3) rispetto al Plate lungo (Aux 1)."
+      ]
+    }
+  ],
+  "optional_tier_b_upgrades": [
+    {
+      "plugin_name": "Xfer Records OTT",
+      "replaces_or_augments": "Affianca o sostituisce Phat FX Exciter in A2/A3",
+      "usage_note": "Inserisci al 5-12% Depth (Time 100%, Low -3 dB, High +1 dB) dopo TDR Nova e prima del DeEsser 2 finale per brillantezza NASKA / All Time Low."
+    },
+    {
+      "plugin_name": "Valhalla Supermassive",
+      "replaces_or_augments": "Upgrade opzionale per Aux 4 (Throw Delay)",
+      "usage_note": "Modo Gemini o Capricorn (1/4 o 1/8D, Warp 30%, LC 450 Hz, HC 4 kHz, 100% Wet) per code epiche nei bridge emo-punk."
+    }
+  ],
+  "logic_save_guide": {
+    "cst_paths": [
+      "~/Music/Audio Music Apps/Channel Strip Settings/Track/PopPunk/A_Vocals_Clean/"
+    ],
+    "patch_paths": [
+      "~/Music/Audio Music Apps/Patches/Audio/PopPunk/A_Vocals_Clean/"
+    ],
+    "steps": [
+      "Crea la traccia Audio Mono Lead + i 5 Aux Sends e raggruppali in un Summing Track Stack (⇧⌘D > Summing Stack).",
+      "Imposta tutti gli slot S1→S7 in ordine, incolla l'XML di TDR Nova da presets/open_format/tdr_nova/ e verifica Auto Gain = Off su tutti i Logic Compressor.",
+      "Per salvare solo la strip Lead: Mixer (X) > pulsante Setting > Save Channel Strip Setting as... (.cst).",
+      "Per salvare l'intero sistema Lead + Master Stack + Aux Sends: seleziona il Summing Stack Master > Library (Y) > Save... (.patch)."
+    ]
+  }
+}

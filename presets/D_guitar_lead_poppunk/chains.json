@@ -1,0 +1,488 @@
+{
+  "schema_version": "1.0.0",
+  "category_code": "D",
+  "category_name": "Chitarre Lead & Clean Pop Punk (Octaves, Solos, Emo Arpeggios)",
+  "category_slug": "guitar_lead_poppunk",
+  "target_daw": "Logic Pro (macOS Apple Silicon AU)",
+  "authorized_plugin_policy": "24_downloaded_freeware_plus_logic_stock_zero_trial",
+  "variants": [
+    {
+      "id": "D1_octave_hook_lead",
+      "name": "Pop-Punk Octave & Hook Lead",
+      "intensity": "modern_punchy",
+      "reference_artists": ["Blink-182", "Neck Deep", "All Time Low", "Finley", "NASKA"],
+      "sonic_goal": "Ottave e riff di ritornello che bucano il muro di chitarre ritmiche con HPF alto (140 Hz), fuoco sui medi 1.5-3.5 kHz e slap/1/8 discreto.",
+      "logic_architecture": "1 Traccia (Center se strumentale o ±20% sotto voce) OPPURE 2 Take distinte pannate 60-70% L/R (dentro il muro 100% L/R) → GTR_LEAD_BUS + Aux Slap/1/8 & Plate.",
+      "tracking_discipline": "Controlla l'intonazione sopra il 12° tasto (ottave stonate distruggono i ritornelli). Usa un ampli/IR DIVERSO dalle ritmiche per separazione naturale.",
+      "bpm_dependent_rules": [
+        "Slap/1/8 Delay (Aux D1): Sync 1/8 (30000 / BPM ms) oppure slap corto 85-115 ms, Feedback 12-20%."
+      ],
+      "channels": [
+        {
+          "strip_id": "D1_octave_primary",
+          "strip_name": "GTR LEAD — Octave & Hook (BYOD + NAM)",
+          "logic_track_type": "audio_track",
+          "panning": "Center (hook strumentale) oppure 65% L / 65% R (double sotto voce)",
+          "gain_staging_target": "DI picchi -10 a -6 dBFS; output traccia -15 dBFS RMS",
+          "slots": [
+            {
+              "slot_order": 1,
+              "stage": "S1_CLEANUP",
+              "plugin_id": "logic-noise-gate",
+              "plugin_name": "Logic Noise Gate",
+              "logic_menu_path": "Dynamics > Noise Gate",
+              "role": "Gate morbido per non tagliare gli slide sulle ottave",
+              "parameters": [
+                { "name": "Threshold / Red / Atk / Rel", "value": "-46 dB / -50 dB / 2 ms / 110 ms", "safe_range": "Rel 90-140 ms", "classification": "SOURCE_DEPENDENT" }
+              ]
+            },
+            {
+              "slot_order": 2,
+              "stage": "S2_TONE_AMP",
+              "plugin_id": "chow-byod",
+              "plugin_name": "Chowdhury DSP BYOD (Mid-Cut Boost)",
+              "logic_menu_path": "Audio Units > Chowdhury DSP > BYOD",
+              "role": "Spinta sui medio-alti per staccare le ottave dal muro ritmico",
+              "parameters": [
+                { "name": "Tube Screamer", "value": "Drive 10%, Level 82%, Tone 65% (~ore 1:30)", "safe_range": "Drive 0-15%, Tone 60-70%", "classification": "TASTE" }
+              ]
+            },
+            {
+              "slot_order": 3,
+              "stage": "S2_TONE_AMP",
+              "plugin_id": "neural-amp-modeler",
+              "plugin_name": "Neural Amp Modeler (NAM — Contrasting Mid-Forward Amp)",
+              "logic_menu_path": "Audio Units > Steven Atkinson > NeuralAmpModeler",
+              "role": "Ampli aperto sui medi (JCM800 / Vox AC30 crunch / 5150 Blue) + IR Greenback o V30 bright",
+              "external_resources": [
+                "TONE3000.com .nam search: 'Marshall JCM800 2203 lead bright calibrated', 'Vox AC30 Top Boost crunch', 'Orange Rockerverb crunch'",
+                "TONE3000.com Cab IR search: 'Marshall 1960A Greenback SM57' (taglio legnoso sui medi!)"
+              ],
+              "fallback_alternative": {
+                "plugin_id": "logic-amp-designer",
+                "plugin_name": "Logic Amp Designer (Modern British / Sunshine / British Combo)",
+                "logic_menu_path": "Amps and Pedals > Amp Designer",
+                "quick_settings": "Modern British Stack o Sunshine Stack, Gain 5.5, Bass 4.0, Mid 7.5, Treble 6.2, Pres 6.0, Reverb OFF (alt: BYOD Metal Face -> Boogex IR 2x12/4x12 chiaro)"
+              },
+              "parameters": [
+                { "name": "Output Target", "value": "-15 dBFS RMS", "safe_range": "-16 to -14 dBFS RMS", "classification": "SOURCE_DEPENDENT" }
+              ]
+            },
+            {
+              "slot_order": 4,
+              "stage": "S1_CLEANUP",
+              "plugin_id": "logic-channel-eq",
+              "plugin_name": "Logic Channel EQ (Octave Cut-Through)",
+              "logic_menu_path": "EQ > Channel EQ",
+              "role": "HPF più alto delle ritmiche e proiezione 1.8-3.2 kHz",
+              "parameters": [
+                { "name": "HPF / LPF", "value": "HPF 140 Hz (24 dB/oct) / LPF 10 kHz (18 dB/oct)", "safe_range": "HPF 120-160 Hz / LPF 9-11 kHz", "classification": "FIXED" },
+                { "name": "Mud Trim", "value": "320 Hz, -2.0 dB, Q 1.5", "safe_range": "250-400 Hz, -1.5 to -3.0 dB", "classification": "SOURCE_DEPENDENT" },
+                { "name": "Presence Push", "value": "2.0 kHz, +2.0 dB, Q 1.4", "safe_range": "1.6-3.2 kHz, +1.5 to +3.0 dB", "classification": "TASTE" }
+              ]
+            },
+            {
+              "slot_order": 5,
+              "stage": "S3_DYNAMICS",
+              "plugin_id": "klanghelm-mjucjr",
+              "plugin_name": "Klanghelm MJUC jr.",
+              "logic_menu_path": "Audio Units > Klanghelm > MJUC jr.",
+              "role": "Livella le note plettrate veloci mantenendo sustain omogeneo",
+              "parameters": [
+                { "name": "TIMING / COMPRESS", "value": "AUTO / 2-3 dB GR", "safe_range": "FAST o AUTO, 2-3 dB GR", "classification": "SOURCE_DEPENDENT", "target_meter": "2-3 dB GR" }
+              ]
+            }
+          ],
+          "sends": [
+            { "aux_id": "AUX_D1_SLAP_1_8", "send_level_db": "-13 dB", "mode": "Post-Fader", "classification": "TASTE" },
+            { "aux_id": "AUX_D3_GTR_PLATE", "send_level_db": "-19 dB", "mode": "Post-Fader", "classification": "TASTE" }
+          ]
+        }
+      ],
+      "troubleshooting": [
+        { "symptom": "Ottave fangose nei medio-bassi", "diagnosis": "HPF troppo basso che somma alle ritmiche", "actions": ["Alza HPF a 160-180 Hz (24 dB/oct) e taglia 250-380 Hz di -2.5 dB."] },
+        { "symptom": "Corda alta stridula (icepick)", "diagnosis": "Eccesso 4-7 kHz o BYOD Tone troppo aperto", "actions": ["Abbassa LPF a 8.5-9.0 kHz, notch 4.5 kHz (-3 dB, Q 4) e porta BYOD Tone al 50%."] },
+        { "symptom": "Le ottave mascherano la voce", "diagnosis": "Sovrapposizione al centro sui 2.5-3.5 kHz", "actions": ["Panna le ottave doppiate a 65% L/R e attiva il dip dinamico sidechain su TDR Nova del GTR_LEAD_BUS."] },
+        { "symptom": "Le ottave spariscono nel ritornello", "diagnosis": "Stesso timbro delle ritmiche o dinamica incostante", "actions": ["Cambia IR con un Greenback o ampli Vox/JCM800, spingi +2 dB a 1.8 kHz e 3 dB GR su MJUC jr."] },
+        { "symptom": "Problemi di fase sulle ottave doppiate", "diagnosis": "Delay identici L/R o take clonata", "actions": ["Usa 2 take fisiche distinte e verifica Correlometer > +0.35."] }
+      ]
+    },
+    {
+      "id": "D2_melodic_highgain_solo",
+      "name": "Melodic High-Gain Solo (Singing Liquid Lead)",
+      "intensity": "modern_punchy",
+      "reference_artists": ["Sum 41", "All Time Low", "Neck Deep", "Easycore Anthemic Solos"],
+      "sonic_goal": "Assolo cantabile e liquido con sustain fluido, medi vocali 800 Hz-1.8 kHz, delay stereo dotted-1/8 duckato e plate caldo.",
+      "logic_architecture": "Traccia Mono Center → GTR_LEAD_BUS + Aux Dotted-1/8 Stereo Delay (sidechain ducked) + Aux Plate. Automatizza GTR_RHYTHM_BUS a -1.5 dB durante l'assolo.",
+      "tracking_discipline": "Non usare Noise Gate aggressivi sugli assoli (tagliano il vibrato sulle note lunghe!): pulisci i silenzi a mano con fade.",
+      "bpm_dependent_rules": [
+        "Stereo Delay (Aux D2): Left = 1/8 Dotted (45000 / BPM ms), Right = 1/4 (60000 / BPM ms) o 1/8, con sidechain ducking 3-4 dB dalla chitarra dry.",
+        "Plate Reverb (Aux D3): Pre-Delay 25-40 ms, Decay 1.5-2.2 s."
+      ],
+      "channels": [
+        {
+          "strip_id": "D2_solo_primary",
+          "strip_name": "GTR SOLO — Singing High-Gain (BYOD + NAM)",
+          "logic_track_type": "audio_track",
+          "panning": "Center (0)",
+          "gain_staging_target": "DI picchi -10 a -6 dBFS; output traccia -13 dBFS RMS (+2 dB percepiti sopra ritmiche)",
+          "slots": [
+            {
+              "slot_order": 1,
+              "stage": "S2_TONE_AMP",
+              "plugin_id": "chow-byod",
+              "plugin_name": "Chowdhury DSP BYOD (Sustain Cream Boost)",
+              "logic_menu_path": "Audio Units > Chowdhury DSP > BYOD",
+              "role": "Compressione armonica cremosa pre-amp per sustain sugli high frets",
+              "parameters": [
+                { "name": "Tube Screamer", "value": "Drive 22%, Level 88%, Tone 50% (ore 12, anti-stridore)", "safe_range": "Drive 15-30%, Tone 45-55%", "classification": "TASTE" }
+              ]
+            },
+            {
+              "slot_order": 2,
+              "stage": "S2_TONE_AMP",
+              "plugin_id": "neural-amp-modeler",
+              "plugin_name": "Neural Amp Modeler (NAM — Singing Lead)",
+              "logic_menu_path": "Audio Units > Steven Atkinson > NeuralAmpModeler",
+              "role": "Lead fluido stile Mesa Mark IV / SLO-100 / 5150 Red + IR V30 R121+SM57 caldo",
+              "external_resources": [
+                "TONE3000.com .nam search: 'Mesa Mark IV Lead calibrated', 'Soldano SLO-100 Lead', 'EVH 5150 III Red Lead smooth'",
+                "TONE3000.com Cab IR search: 'Mesa 4x12 V30 R121 SM57 warm' (il ribbon R121 rende setosi i tasti alti)"
+              ],
+              "fallback_alternative": {
+                "plugin_id": "logic-amp-designer",
+                "plugin_name": "Logic Amp Designer (Studio Combo — Mesa Mark IV)",
+                "logic_menu_path": "Amps and Pedals > Amp Designer",
+                "quick_settings": "Studio Combo + Modern American 4x12 + Ribbon 121, Gain 7.0, Bass 4.5, Mid 7.5, Treble 5.8, Pres 5.0, Reverb OFF (alt: BYOD -> Voxengo Boogex IR caldo)"
+              },
+              "parameters": [
+                { "name": "Output Target", "value": "-13 dBFS RMS", "safe_range": "-15 to -12 dBFS RMS", "classification": "SOURCE_DEPENDENT" }
+              ]
+            },
+            {
+              "slot_order": 3,
+              "stage": "S1_CLEANUP",
+              "plugin_id": "logic-channel-eq",
+              "plugin_name": "Logic Channel EQ (Vocal-Mid Sculpt)",
+              "logic_menu_path": "EQ > Channel EQ",
+              "role": "Medi cantabili e taglio asprezza tasti alti",
+              "parameters": [
+                { "name": "HPF / LPF", "value": "HPF 125 Hz (24 dB/oct) / LPF 9.0 kHz (18 dB/oct)", "safe_range": "HPF 110-140 Hz / LPF 8-10 kHz", "classification": "FIXED" },
+                { "name": "Singing Mid Push", "value": "1.2 kHz, +2.0 dB, Q 1.2", "safe_range": "800 Hz-1.8 kHz, +1.5 to +3.0 dB", "classification": "TASTE" },
+                { "name": "High-Fret Dip", "value": "4.2 kHz, -2.0 dB, Q 3.5", "safe_range": "3.5-4.8 kHz, -1.5 to -3.0 dB", "classification": "SOURCE_DEPENDENT" }
+              ]
+            },
+            {
+              "slot_order": 4,
+              "stage": "S3_DYNAMICS",
+              "plugin_id": "klanghelm-mjucjr",
+              "plugin_name": "Klanghelm MJUC jr.",
+              "logic_menu_path": "Audio Units > Klanghelm > MJUC jr.",
+              "role": "Pareggia legato/hammer-on con le note plettrate e scalda i medio-alti",
+              "parameters": [
+                { "name": "TIMING / COMPRESS", "value": "SLOW (o AUTO) / 3 dB GR", "safe_range": "2 - 4 dB GR", "classification": "SOURCE_DEPENDENT", "target_meter": "2-4 dB GR" }
+              ]
+            }
+          ],
+          "sends": [
+            { "aux_id": "AUX_D2_DOTTED_DELAY", "send_level_db": "-11 dB", "mode": "Post-Fader", "classification": "TASTE" },
+            { "aux_id": "AUX_D3_GTR_PLATE", "send_level_db": "-13 dB", "mode": "Post-Fader", "classification": "TASTE" }
+          ]
+        }
+      ],
+      "troubleshooting": [
+        { "symptom": "Note basse impastate nei passaggi veloci", "diagnosis": "HPF basso o riverbero non filtrato", "actions": ["Alza HPF a 145 Hz e verifica HPF 350-400 Hz su Aux Delay e Plate."] },
+        { "symptom": "Bending sopra il 15° tasto taglienti", "diagnosis": "Picco 3.8-5 kHz", "actions": ["Abbassa LPF a 8.0 kHz, scurisci BYOD Tone sotto ore 12 e inserisci TDR Nova dinamico a 4.2 kHz (-2.5 dB GR)."] },
+        { "symptom": "Assolo si scontra con contro-melodia vocale", "diagnosis": "Entrambi al centro sui 3 kHz", "actions": ["Sposta l'assolo a ±20% e usa il dip sidechain su TDR Nova del GTR_LEAD_BUS."] },
+        { "symptom": "Assolo secco/staccato dal mix", "diagnosis": "Manca calore medio e spazio", "actions": ["Spingi +2 dB a 1.0 kHz (Q 1.0), passa a IR Ribbon 121 e alza Aux Plate di +2 dB con 30 ms Pre-Delay."] },
+        { "symptom": "Il delay sporca le note veloci", "diagnosis": "Ducking assente o feedback eccessivo", "actions": ["Attiva sidechain ducking 3-4 dB sull'Aux Delay, riduci Feedback < 25% e abbassa High Cut a 2.5 kHz."] }
+      ]
+    },
+    {
+      "id": "D3_emo_clean_arpeggio",
+      "name": "Emo / Pop-Punk Clean Arpeggio & Ambient Intro",
+      "intensity": "classic_organic",
+      "reference_artists": ["Blink-182 (Adam's Song / I Miss You)", "All Time Low", "Neck Deep", "Finley"],
+      "sonic_goal": "Arpeggi clean lucidi, caldi e tridimensionali con chorus Juno-60 (TAL-Chorus-LX), profondità Panagement 2 e code eteree FreqEcho per massimo contrasto prima dell'esplosione del ritornello.",
+      "logic_architecture": "Traccia Mono → Insert stereo (TAL-Chorus-LX + Panagement 2 opz.) → Aux Clean Plate (TAL-Reverb-4) + Aux Atmos Echo (Valhalla FreqEcho). Tieni il volume intro -3/-5 dB sotto il ritornello distorto!",
+      "tracking_discipline": "Pickup al manico o posizione intermedia. Nessun Noise Gate aggressivo (taglia il decadimento armonico). Usa fade manuali.",
+      "bpm_dependent_rules": [
+        "Atmos Echo (Aux D4 FreqEcho): Sync 1/4 o 1/8 Dotted con Feedback 35-50% (alza il Send sull'ultimo accordo prima del drop!).",
+        "Clean Plate (Aux D3): Decay 2.2-3.2 s nelle intro esposte, riduci/automatizza a 1.2-1.6 s quando entra la batteria."
+      ],
+      "channels": [
+        {
+          "strip_id": "D3_clean_primary",
+          "strip_name": "GTR CLEAN — Emo Arpeggio (NAM Twin / Logic Black Panel + TAL-Chorus)",
+          "logic_track_type": "audio_track",
+          "panning": "Center (allargata da TAL-Chorus-LX) o ±50% nei ritornelli densi",
+          "gain_staging_target": "DI picchi -12 a -8 dBFS; output intro -17 dBFS RMS per impatto dinamico sul ritornello",
+          "slots": [
+            {
+              "slot_order": 1,
+              "stage": "S2_TONE_AMP",
+              "plugin_id": "neural-amp-modeler",
+              "plugin_name": "Neural Amp Modeler (NAM — Fender Twin / JC-120 Clean)",
+              "logic_menu_path": "Audio Units > Steven Atkinson > NeuralAmpModeler",
+              "role": "Ampli clean cristallino + IR combo open-back 2x12",
+              "external_resources": [
+                "TONE3000.com .nam search: 'Fender Twin Reverb Blackface Clean calibrated', 'Roland JC-120 Clean', 'Vox AC30 Clean chime'",
+                "TONE3000.com Cab IR search: 'Fender Twin 2x12 Jensen U87', 'Vox 2x12 Alnico Blue'"
+              ],
+              "fallback_alternative": {
+                "plugin_id": "logic-amp-designer",
+                "plugin_name": "Logic Amp Designer (Large Black Panel Combo — Fender Twin)",
+                "logic_menu_path": "Amps and Pedals > Amp Designer",
+                "quick_settings": "Large Black Panel Combo + 2x12 + Condenser 87, Gain 2.8, Bass 5.2, Mid 5.0, Treble 6.2, Pres 5.0, Spring Reverb OFF"
+              },
+              "parameters": [
+                { "name": "Clean Headroom", "value": "Zero clipping duro (solo bordo di calore)", "safe_range": "Pulito / edge-of-breakup", "classification": "SOURCE_DEPENDENT" }
+              ]
+            },
+            {
+              "slot_order": 2,
+              "stage": "S1_CLEANUP",
+              "plugin_id": "logic-channel-eq",
+              "plugin_name": "Logic Channel EQ (Clean Chime)",
+              "logic_menu_path": "EQ > Channel EQ",
+              "role": "Mantiene aria aperta 8-12 kHz (a differenza delle distorte) e pulisce i 300 Hz",
+              "parameters": [
+                { "name": "HPF / LPF", "value": "HPF 100 Hz (160 Hz con band piena) / LPF 14 kHz (12 dB/oct)", "safe_range": "HPF 90-180 Hz / LPF 12-15 kHz", "classification": "SOURCE_DEPENDENT" },
+                { "name": "Warmth/Boxy Trim", "value": "300 Hz, -2.0 dB, Q 1.6", "safe_range": "250-380 Hz, -1.5 to -3.0 dB", "classification": "SOURCE_DEPENDENT" },
+                { "name": "Sparkle Air Shelf", "value": "8.0 kHz, +1.5 dB", "safe_range": "6-10 kHz, +1.0 to +2.5 dB", "classification": "TASTE" }
+              ]
+            },
+            {
+              "slot_order": 3,
+              "stage": "S3_DYNAMICS",
+              "plugin_id": "klanghelm-mjucjr",
+              "plugin_name": "Klanghelm MJUC jr.",
+              "logic_menu_path": "Audio Units > Klanghelm > MJUC jr.",
+              "role": "Sustain fluido per arpeggi pizzicati senza picchi fastidiosi",
+              "parameters": [
+                { "name": "TIMING / COMPRESS", "value": "SLOW (o AUTO) / 3-5 dB GR", "safe_range": "3 - 5 dB GR", "classification": "SOURCE_DEPENDENT", "target_meter": "3-5 dB GR dolce" }
+              ]
+            },
+            {
+              "slot_order": 4,
+              "stage": "S6_SPACE_MOD",
+              "plugin_id": "tal-chorus-lx",
+              "plugin_name": "TAL-Chorus-LX (Juno-60 Shimmer)",
+              "logic_menu_path": "Audio Units > TAL-Togu Audio Line > TAL-Chorus-LX",
+              "role": "Firma sonora Blink-182 / Finley sugli arpeggi clean (Mono->Stereo)",
+              "parameters": [
+                { "name": "Mode", "value": "Mode I (classico) o I+II (dreamy emo)", "safe_range": "I / I+II", "classification": "TASTE" },
+                { "name": "Dry / Wet", "value": "35%", "safe_range": "25% - 45%", "classification": "TASTE" },
+                { "name": "Stereo Width", "value": "85%", "safe_range": "70% - 100%", "classification": "TASTE" }
+              ]
+            },
+            {
+              "slot_order": 5,
+              "stage": "S6_SPACE_MOD",
+              "plugin_id": "auburn-panagement",
+              "plugin_name": "Auburn Sounds Panagement 2 (Free — Depth)",
+              "logic_menu_path": "Audio Units > Auburn Sounds > Panagement 2",
+              "role": "Spinge l'arpeggio leggermente dietro la voce nei bridge intimi",
+              "optional": true,
+              "free_edition_guard": "Usa SOLO XY Pad (Pan/Far), Width e Tilt. Binaural Delay e PGMT-400 sono bloccati in Free.",
+              "parameters": [
+                { "name": "Far (Distance)", "value": "25%", "safe_range": "15% - 35%", "classification": "TASTE" },
+                { "name": "Width / Reverb", "value": "Width 110% / Reverb OFF (usa Aux TAL-Reverb-4)", "safe_range": "Width <= 115% per sicurezza mono", "classification": "FIXED" }
+              ]
+            }
+          ],
+          "sends": [
+            { "aux_id": "AUX_D3_GTR_PLATE", "send_level_db": "-9 dB (intro) / -14 dB (band piena)", "mode": "Post-Fader", "classification": "TASTE" },
+            { "aux_id": "AUX_D4_ATMOS_ECHO", "send_level_db": "-14 dB (automatizza in salita prima del ritornello)", "mode": "Post-Fader", "classification": "TASTE" }
+          ]
+        }
+      ],
+      "troubleshooting": [
+        { "symptom": "Arpeggi impastati quando cambiano gli accordi", "diagnosis": "HPF basso o decay riverbero troppo lungo", "actions": ["Alza HPF a 150 Hz, alza Low Cut di TAL-Reverb-4 a 350 Hz e riduci Size."] },
+        { "symptom": "Click del plettro vetroso 3-5 kHz", "diagnosis": "Microfono Condenser 87 o corde nuove brillanti", "actions": ["Inserisci TDR Nova dinamico a 3.5 kHz (Atk 4 ms, -3 dB GR) o passa a Ribbon 121 in Amp Designer."] },
+        { "symptom": "Clean in competizione con la voce nelle strofe", "diagnosis": "Stesso piano frontale della voce", "actions": ["Usa Panagement 2 Far al 30% per arretrare l'arpeggio e attiva il sidechain Vocal Pocket su GTR_LEAD_BUS."] },
+        { "symptom": "Suono sterile tipo DI diretto", "diagnosis": "Manca cab IR o compressione/calore", "actions": ["Verifica che l'IR 2x12 sia attivo, spingi MJUC jr. a 4 dB GR e aggiungi Klanghelm IVGI2 (Drive 1.0)."] },
+        { "symptom": "Collasso di fase in mono", "diagnosis": "TAL-Chorus-LX + Panagement 2 sommati troppo larghi", "actions": ["Controlla Voxengo Correlometer (> +0.25): mantieni TAL-Chorus-LX Wet <= 40% e Panagement Width <= 115%."] }
+      ]
+    }
+  ],
+  "shared_buses": [
+    {
+      "strip_id": "BUS_D_GTR_LEAD",
+      "strip_name": "GTR_LEAD_BUS (Summing Track Stack Master)",
+      "logic_track_type": "summing_stack_master",
+      "panning": "Stereo",
+      "gain_staging_target": "-15 a -12 dBFS RMS",
+      "slots": [
+        {
+          "slot_order": 1,
+          "stage": "S1_CLEANUP",
+          "plugin_id": "logic-channel-eq",
+          "plugin_name": "Logic Channel EQ",
+          "logic_menu_path": "EQ > Channel EQ",
+          "role": "Floor pulito per tutte le lead",
+          "parameters": [
+            { "name": "HPF / LPF", "value": "HPF 105 Hz (18 dB/oct) / LPF 13 kHz (12 dB/oct)", "safe_range": "HPF 100-120 Hz", "classification": "FIXED" }
+          ]
+        },
+        {
+          "slot_order": 2,
+          "stage": "S5_DYNAMIC_EQ_DEESS",
+          "plugin_id": "tdr-nova",
+          "plugin_name": "TDR Nova (Vocal Priority Pocket)",
+          "logic_menu_path": "Audio Units > Tokyo Dawn Labs > TDR Nova",
+          "role": "Cede automaticamente 2-3 dB sui 2.5-3.5 kHz solo quando entra la voce Lead",
+          "open_format_ref": "presets/open_format/tdr_nova/D_guitar_lead_bus.xml",
+          "parameters": [
+            { "name": "Band II (Vocal Priority)", "value": "2.8 kHz Bell, Q 1.4, Dyn ON (Ext SC = VOX LEAD), Ratio 2.5:1, Atk 10 ms, Rel 100 ms", "safe_range": "2.2-3.5 kHz, -2.0 to -3.5 dB GR", "classification": "SOURCE_DEPENDENT", "target_meter": "-2 a -3 dB GR solo sul cantato" }
+          ]
+        },
+        {
+          "slot_order": 3,
+          "stage": "S3_DYNAMICS",
+          "plugin_id": "tdr-kotelnikov",
+          "plugin_name": "TDR Kotelnikov",
+          "logic_menu_path": "Audio Units > Tokyo Dawn Labs > TDR Kotelnikov",
+          "role": "Livellamento morbido del bus lead",
+          "parameters": [
+            { "name": "RATIO / ATK / REL / SC HP", "value": "2.0:1 / 18 ms / 100 ms / 150 Hz — max 1.5-2 dB GR", "safe_range": "1-2 dB GR", "classification": "FIXED" }
+          ]
+        },
+        {
+          "slot_order": 4,
+          "stage": "S7_SAFETY_METER",
+          "plugin_id": "voxengo-correlometer",
+          "plugin_name": "Voxengo Correlometer + SPAN",
+          "logic_menu_path": "Audio Units > Voxengo > Correlometer",
+          "role": "Verifica mono-compatibilità di chorus e delay stereo",
+          "parameters": [
+            { "name": "Target Correlation", "value": ">= +0.30", "safe_range": "> +0.30", "classification": "FIXED" }
+          ]
+        }
+      ]
+    }
+  ],
+  "shared_aux_sends": [
+    {
+      "aux_id": "AUX_D1_SLAP_1_8",
+      "aux_name": "FX_GTR_SLAP_1_8 (Octave Hook Delay)",
+      "purpose": "Slap o 1/8 discreto per spessore sulle ottave (D1)",
+      "output_routing": "Invia a GTR_LEAD_BUS",
+      "default_fader_blend": "0 dB",
+      "slots": [
+        {
+          "slot_order": 1,
+          "stage": "S6_SPACE_MOD",
+          "plugin_id": "logic-stereo-delay",
+          "plugin_name": "Logic Stereo Delay",
+          "logic_menu_path": "Delay > Stereo Delay",
+          "role": "Delay 1/8 filtrato 100% Wet",
+          "parameters": [
+            { "name": "Sync / Feedback / Filters", "value": "1/8 (o 95 ms slap), Feedback 15%, LC 300 Hz, HC 3.5 kHz, 100% Wet", "safe_range": "Feedback 12-20%", "classification": "TASTE", "bpm_formula": "1/8 = 30000 / BPM" }
+          ]
+        }
+      ]
+    },
+    {
+      "aux_id": "AUX_D2_DOTTED_DELAY",
+      "aux_name": "FX_GTR_DOTTED_DELAY (Solo Stereo Delay Ducked)",
+      "purpose": "Delay stereo 1/8 Dotted + 1/4 con sidechain ducking per assoli cantabili (D2)",
+      "output_routing": "Invia a GTR_LEAD_BUS",
+      "default_fader_blend": "0 dB",
+      "slots": [
+        {
+          "slot_order": 1,
+          "stage": "S6_SPACE_MOD",
+          "plugin_id": "logic-stereo-delay",
+          "plugin_name": "Logic Stereo Delay",
+          "logic_menu_path": "Delay > Stereo Delay",
+          "role": "Ping-pong/stereo sincronizzato 100% Wet",
+          "parameters": [
+            { "name": "Left / Right / Feedback", "value": "L: 1/8 Dotted, R: 1/4 (o 1/8), Feedback 28%, 100% Wet", "safe_range": "Feedback 22-35%", "classification": "TASTE", "bpm_formula": "1/8D = 45000 / BPM; 1/4 = 60000 / BPM" },
+            { "name": "Low Cut / High Cut", "value": "350 Hz / 3.0 kHz", "safe_range": "LC 300-400 Hz / HC 2.8-3.5 kHz", "classification": "FIXED" }
+          ]
+        },
+        {
+          "slot_order": 2,
+          "stage": "S3_DYNAMICS",
+          "plugin_id": "logic-compressor",
+          "plugin_name": "Logic Compressor (Platinum Digital — Ducker)",
+          "logic_menu_path": "Dynamics > Compressor",
+          "role": "Ducking 3-4 dB pilotato dall'assolo dry",
+          "parameters": [
+            { "name": "Circuit / Ratio / Atk / Rel", "value": "Platinum Digital, Ext SC Solo, 4:1, 5 ms, 120 ms (3-4 dB GR)", "safe_range": "3-4 dB ducking", "classification": "FIXED" }
+          ]
+        }
+      ]
+    },
+    {
+      "aux_id": "AUX_D3_GTR_PLATE",
+      "aux_name": "FX_GTR_PLATE (Lead & Clean Plate Reverb)",
+      "purpose": "Plate caldo per assoli (D2) e intro clean (D3)",
+      "output_routing": "Invia a GTR_LEAD_BUS",
+      "default_fader_blend": "0 dB",
+      "slots": [
+        {
+          "slot_order": 1,
+          "stage": "S6_SPACE_MOD",
+          "plugin_id": "tal-reverb-4",
+          "plugin_name": "TAL-Reverb-4",
+          "logic_menu_path": "Audio Units > TAL-Togu Audio Line > TAL-Reverb-4",
+          "role": "Plate vintage pulito 100% Wet",
+          "fallback_alternative": {
+            "plugin_id": "dragonfly-plate",
+            "plugin_name": "Dragonfly Plate Reverb",
+            "logic_menu_path": "Audio Units > Michael Willis > Dragonfly Plate Reverb",
+            "quick_settings": "Dry 0%, Wet 100%, Predelay 30 ms, Decay 1.8 s, LC 350 Hz, HC 6.0 kHz"
+          },
+          "parameters": [
+            { "name": "Dry / Wet / Delay / Size", "value": "0% / 100% / Delay 30 ms / Size 0.65 (1.6-2.5 s)", "safe_range": "Delay 20-35 ms", "classification": "TASTE" },
+            { "name": "Low Cut / High Cut", "value": "350 Hz / 6.5 kHz", "safe_range": "LC 300-400 Hz / HC 5.0-7.5 kHz", "classification": "FIXED" }
+          ]
+        }
+      ]
+    },
+    {
+      "aux_id": "AUX_D4_ATMOS_ECHO",
+      "aux_name": "FX_GTR_ATMOS_ECHO (Emo Ambient FreqEcho)",
+      "purpose": "Code sognanti leggermente detuned per intro/bridge clean emo-punk (D3)",
+      "output_routing": "Invia a GTR_LEAD_BUS",
+      "default_fader_blend": "0 dB",
+      "slots": [
+        {
+          "slot_order": 1,
+          "stage": "S6_SPACE_MOD",
+          "plugin_id": "valhalla-freqecho",
+          "plugin_name": "Valhalla FreqEcho",
+          "logic_menu_path": "Audio Units > Valhalla DSP, LLC > ValhallaFreqEcho",
+          "role": "Echo analogico atmosferico 100% Wet",
+          "parameters": [
+            { "name": "MIX / DELAY / FEEDBACK", "value": "100% / Sync 1/4 o 1/8 Dotted / 42%", "safe_range": "Feedback 35-50%", "classification": "TASTE", "bpm_formula": "1/8D = 45000 / BPM" },
+            { "name": "SHIFT", "value": "+0.6 Hz (o 0.0 Hz pulito; mai > 2 Hz!)", "safe_range": "-0.8 to +1.2 Hz", "classification": "TASTE" },
+            { "name": "LOW CUT / HIGH CUT", "value": "350 Hz / 4.0 kHz", "safe_range": "LC 300-400 Hz / HC 3.5-4.5 kHz", "classification": "FIXED" }
+          ]
+        }
+      ]
+    }
+  ],
+  "optional_tier_b_upgrades": [
+    {
+      "plugin_name": "Valhalla Supermassive",
+      "replaces_or_augments": "Upgrade opzionale per Aux D4 (Emo Ambient Wash) e assoli epici",
+      "usage_note": "Modi Gemini / Andromeda / Scorpio, Warp 40-60%, LC 350 Hz, HC 5 kHz, 100% Wet."
+    }
+  ],
+  "logic_save_guide": {
+    "cst_paths": [
+      "~/Music/Audio Music Apps/Channel Strip Settings/Track/PopPunk/D_Guitar_Lead/"
+    ],
+    "patch_paths": [
+      "~/Music/Audio Music Apps/Patches/Audio/PopPunk/D_Guitar_Lead/"
+    ],
+    "steps": [
+      "Crea le tracce Lead/Clean dentro un Summing Track Stack GTR_LEAD_BUS e instrada dentro lo stack i 4 Aux FX chitarra.",
+      "Verifica il collegamento Ext Sidechain di TDR Nova (sul Bus) dalla voce Lead per il ducking automatico sui 2.8 kHz.",
+      "Salva le singole varianti (D1/D2/D3) come .cst oppure l'intero Summing Stack + Aux FX come .patch dalla Library (Y)."
+    ]
+  }
+}

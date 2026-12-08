@@ -1,0 +1,545 @@
+{
+  "schema_version": "1.0.0",
+  "category_code": "C",
+  "category_name": "Chitarre Ritmiche Pop Punk (Rhythm Guitars & Wall of Sound)",
+  "category_slug": "guitar_rhythm_poppunk",
+  "target_daw": "Logic Pro (macOS Apple Silicon AU)",
+  "authorized_plugin_policy": "24_downloaded_freeware_plus_logic_stock_zero_trial",
+  "variants": [
+    {
+      "id": "C1_classic_punk_crunch",
+      "name": "Classic Punk Crunch (Double-Track JCM800 / Recto)",
+      "intensity": "classic_organic",
+      "reference_artists": ["Blink-182 (Enema / TOYPAJ)", "Finley", "Sum 41"],
+      "sonic_goal": "Crunch aperto e graffiante sui medi con attacco del plettro nitido su power chord veloci, zero scavatura metal vuota.",
+      "logic_architecture": "2 Tracce Audio Mono distinte pannate 100% L / 100% R dentro Summing Stack GTR_RHYTHM_BUS (zero riverbero/delay sulle ritmiche).",
+      "tracking_discipline": "Double-tracking REALE (mai duplicare una sola take con Haas). Gain moderato 4.5-6/10 per massima definizione sui power chord.",
+      "bpm_dependent_rules": [
+        "Release Noise Gate: 80-140 ms (abbastanza morbido da non tagliare le code aperte punk).",
+        "Release TDR Nova Palm-Mute Band sul Bus: 60-90 ms (recupera subito dopo ogni ottavo in palm mute)."
+      ],
+      "channels": [
+        {
+          "strip_id": "C1_primary_track",
+          "strip_name": "GTR RHYTHM L/R — Primary (BYOD + NAM)",
+          "logic_track_type": "audio_track",
+          "panning": "100% Left (Take 1) / 100% Right (Take 2)",
+          "gain_staging_target": "DI 24-bit mono a -18 dBFS RMS / picchi -10 a -6 dBFS; calibra NAM Input dBu sul max Hi-Z della scheda audio",
+          "slots": [
+            {
+              "slot_order": 0,
+              "stage": "S0_PREP",
+              "plugin_id": "logic-gain",
+              "plugin_name": "Logic Gain (DI Calibration)",
+              "logic_menu_path": "Utility > Gain",
+              "role": "Porta pickup attivi/caldi nello sweet spot DI (-10/-6 dBFS peak)",
+              "parameters": [
+                { "name": "DI Peak Target", "value": "-10 to -6 dBFS", "safe_range": "-12 to -6 dBFS", "classification": "SOURCE_DEPENDENT", "target_meter": "Mai clippare 0 dBFS prima dell'amp" }
+              ]
+            },
+            {
+              "slot_order": 1,
+              "stage": "S1_CLEANUP",
+              "plugin_id": "logic-noise-gate",
+              "plugin_name": "Logic Noise Gate",
+              "logic_menu_path": "Dynamics > Noise Gate",
+              "role": "Rimuove ronzio pickup tra gli stop senza mozzare i power chord",
+              "fallback_alternative": {
+                "plugin_id": "khs-gate",
+                "plugin_name": "kHs Gate",
+                "logic_menu_path": "Audio Units > Kilohearts > kHs Gate",
+                "quick_settings": "Atk 2 ms, Hold 40 ms, Rel 100 ms, Floor -50 dB"
+              },
+              "parameters": [
+                { "name": "Threshold", "value": "Tarare sul rumore pickup", "safe_range": "-52 to -42 dB", "classification": "SOURCE_DEPENDENT" },
+                { "name": "Reduction / Atk / Hold / Rel", "value": "-50 dB / 3 ms / 45 ms / 110 ms", "safe_range": "Red -60/-40 dB, Rel 80-140 ms", "classification": "FIXED" },
+                { "name": "Side Chain Filter", "value": "HPF 150 Hz / LPF 4 kHz", "safe_range": "HPF 120-180 Hz", "classification": "FIXED" }
+              ]
+            },
+            {
+              "slot_order": 2,
+              "stage": "S2_TONE_AMP",
+              "plugin_id": "chow-byod",
+              "plugin_name": "Chowdhury DSP BYOD (Light TS Boost)",
+              "logic_menu_path": "Audio Units > Chowdhury DSP > BYOD",
+              "role": "Overdrive leggero pre-ampli per asciugare i bassi e dare morso",
+              "optional": true,
+              "parameters": [
+                { "name": "Module Chain", "value": "Input -> Tube Screamer -> Output", "safe_range": "Tube Screamer", "classification": "FIXED" },
+                { "name": "Drive / Level / Tone", "value": "Drive 5% / Level 68% / Tone 60% (~ore 1)", "safe_range": "Drive 0-10%, Level 60-75%, Tone 55-65%", "classification": "TASTE" }
+              ]
+            },
+            {
+              "slot_order": 3,
+              "stage": "S2_TONE_AMP",
+              "plugin_id": "neural-amp-modeler",
+              "plugin_name": "Neural Amp Modeler (NAM)",
+              "logic_menu_path": "Audio Units > Steven Atkinson > NeuralAmpModeler",
+              "role": "Testata Crunch Punk + Cassa 4x12 IR integrata",
+              "external_resources": [
+                "TONE3000.com .nam search: 'Marshall JCM800 2203 crunch calibrated' o 'Mesa Dual Rectifier Vintage channel crunch'",
+                "TONE3000.com Cab IR (.wav) search: 'Marshall 1960A 4x12 Greenback SM57' o 'Mesa 4x12 V30 SM57'"
+              ],
+              "fallback_alternative": {
+                "plugin_id": "logic-amp-designer",
+                "plugin_name": "Logic Amp Designer (Modern British Stack)",
+                "logic_menu_path": "Amps and Pedals > Amp Designer",
+                "quick_settings": "Modern British Stack + Modern British 4x12 + Dynamic 57, Gain 6.0, Bass 5.0, Mid 7.0, Treble 6.0, Presence 5.5, Reverb OFF"
+              },
+              "parameters": [
+                { "name": "Input Calibration / Input", "value": "dBu max scheda (es. +12 dBu) / 0 dB", "safe_range": "-6 to +6 dB", "classification": "SOURCE_DEPENDENT" },
+                { "name": "NAM EQ (opzionale)", "value": "Bypass o Bass 5.0 / Mid 6.5 / Treble 6.0", "safe_range": "Mid 6.0 - 7.5", "classification": "TASTE" },
+                { "name": "Output", "value": "Livella a -16 dBFS RMS per traccia", "safe_range": "-18 to -14 dBFS RMS", "classification": "SOURCE_DEPENDENT", "target_meter": "-16 dBFS RMS verso Rhythm Bus" }
+              ]
+            },
+            {
+              "slot_order": 4,
+              "stage": "S1_CLEANUP",
+              "plugin_id": "logic-channel-eq",
+              "plugin_name": "Logic Channel EQ (Post-Cab Trim)",
+              "logic_menu_path": "EQ > Channel EQ",
+              "role": "Limiti banda puliti e notch anti-fizz per singola traccia",
+              "parameters": [
+                { "name": "HPF / LPF", "value": "HPF 80 Hz (24 dB/oct) / LPF 10.5 kHz (24 dB/oct)", "safe_range": "HPF 75-85 Hz / LPF 9.5-11.5 kHz", "classification": "FIXED" },
+                { "name": "Fizz Notch (se presente)", "value": "4.2 kHz, -2.0 dB, Q 5.0", "safe_range": "4.0-4.6 kHz, 0 to -3.5 dB", "classification": "SOURCE_DEPENDENT" }
+              ]
+            }
+          ]
+        }
+      ],
+      "fallback_channels": [
+        {
+          "strip_id": "C1_fallback_out_of_box",
+          "strip_name": "GTR RHYTHM L/R — Fallback Pronto Subito (BYOD + Boogex / Logic Amp Designer)",
+          "logic_track_type": "audio_track",
+          "panning": "100% Left / 100% Right",
+          "gain_staging_target": "-18 dBFS RMS / picchi -10 dBFS",
+          "slots": [
+            {
+              "slot_order": 1,
+              "stage": "S1_CLEANUP",
+              "plugin_id": "logic-noise-gate",
+              "plugin_name": "Logic Noise Gate",
+              "logic_menu_path": "Dynamics > Noise Gate",
+              "role": "Gate pre-ampli",
+              "parameters": [
+                { "name": "Threshold / Reduction / Rel", "value": "-46 dB / -50 dB / 110 ms", "safe_range": "-52 to -42 dB", "classification": "SOURCE_DEPENDENT" }
+              ]
+            },
+            {
+              "slot_order": 2,
+              "stage": "S2_TONE_AMP",
+              "plugin_id": "chow-byod",
+              "plugin_name": "Chowdhury DSP BYOD",
+              "logic_menu_path": "Audio Units > Chowdhury DSP > BYOD",
+              "role": "Tube Screamer davanti a Logic Amp Designer (oppure + Metal Face verso Boogex)",
+              "parameters": [
+                { "name": "Drive / Level / Tone", "value": "Tube Screamer: Drive 5%, Level 70%, Tone 60%", "safe_range": "Drive 0-15%", "classification": "TASTE" }
+              ]
+            },
+            {
+              "slot_order": 3,
+              "stage": "S2_TONE_AMP",
+              "plugin_id": "logic-amp-designer",
+              "plugin_name": "Logic Amp Designer (o Voxengo Boogex)",
+              "logic_menu_path": "Amps and Pedals > Amp Designer",
+              "role": "Ampli + cassa pronti subito senza scaricare file .nam",
+              "fallback_alternative": {
+                "plugin_id": "voxengo-boogex",
+                "plugin_name": "Voxengo Boogex",
+                "logic_menu_path": "Audio Units > Voxengo > Boogex",
+                "quick_settings": "BYOD Metal Face -> Boogex Amp OFF (o Crunch basso), Pre EQ Mix 100%, Cab IR 4x12 rock integrato, Wet 100%"
+              },
+              "parameters": [
+                { "name": "Model / Cab / Mic", "value": "Modern British Stack / Modern British 4x12 / Dynamic 57 (bordo cupola)", "safe_range": "Modern o Vintage British Stack", "classification": "FIXED" },
+                { "name": "Gain / Bass / Mid / Treble / Pres", "value": "Gain 6.0 / Bass 5.0 / Mid 7.0 / Treble 6.0 / Pres 5.5 / Reverb OFF", "safe_range": "Gain 5.5-6.5, Mid 6.5-7.5", "classification": "SOURCE_DEPENDENT" }
+              ]
+            }
+          ]
+        }
+      ],
+      "troubleshooting": [
+        { "symptom": "Palm mute impastati/gonfi", "diagnosis": "Troppi bassi pre-distorsione o accumulo 180-260 Hz", "actions": ["Attiva BYOD Tube Screamer (Drive 0%, Level 70%) prima di NAM.", "Abbassa la threshold della banda 180-260 Hz di TDR Nova sul Rhythm Bus fino a -3/-4 dB GR."] },
+        { "symptom": "Fizz/sabbia digitale 4-8 kHz", "diagnosis": "Microfono SM57 troppo on-axis o risonanza cab a 4.2 kHz", "actions": ["Abbassa l'LPF di Channel EQ a 9.5 kHz (24 dB/oct).", "Notch stretto -3 dB (Q 6) tra 4.0 e 4.6 kHz o carica un IR SM57+R121."] },
+        { "symptom": "Le chitarre coprono la voce Lead", "diagnosis": "Sovrapposizione energetica 2.0-3.2 kHz", "actions": ["Non svuotare i medi staticamente (perdi il morso punk): attiva il dip dinamico sidechain su TDR Nova del Rhythm Bus a 2.2-3.2 kHz (-2.5 dB GR)."] },
+        { "symptom": "Suono esile tipo vespaio", "diagnosis": "Gain troppo alto o HPF troppo spinto", "actions": ["Riduci il gain del 10-15%, alza Mid di +1 e riporta l'HPF a 75-80 Hz."] },
+        { "symptom": "Buco al centro o fase instabile in mono", "diagnosis": "Take clonate o IR con polarità/fase non allineata", "actions": ["Verifica su Voxengo Correlometer che le bande 100 Hz-5 kHz restino > +0.3; conferma che L e R siano due registrazioni fisiche diverse."] }
+      ]
+    },
+    {
+      "id": "C2_modern_tight_double",
+      "name": "Modern Tight Double-Track (5150 / Dual Rectifier)",
+      "intensity": "modern_punchy",
+      "reference_artists": ["All Time Low", "Neck Deep", "Andrew Wade / Zakk Cervini"],
+      "sonic_goal": "Muro double-track chirurgico e serrato: chug strettissimi, morso medio-alto moderno e ampio corridoio centrale per voce e rullante.",
+      "logic_architecture": "2 Tracce Audio Mono distinte (100% L / 100% R; opzionale 5150 su L e Dual Rectifier su R bilanciati RMS) → Summing Stack GTR_RHYTHM_BUS.",
+      "tracking_discipline": "Corde fresche + editing DI allineato ai transienti di cassa/rullante PRIMA dell'amp sim. Gain moderato-alto (5.5-6.5/10), MAI al massimo.",
+      "bpm_dependent_rules": [
+        "Noise Gate Release veloce (45-80 ms) per stop netti su sincopi e break pop-punk a 170+ BPM.",
+        "TDR Nova Palm-Mute Band Release: 60-85 ms."
+      ],
+      "channels": [
+        {
+          "strip_id": "C2_primary_track",
+          "strip_name": "GTR RHYTHM L/R — Modern Tight (BYOD + NAM)",
+          "logic_track_type": "audio_track",
+          "panning": "100% Left / 100% Right",
+          "gain_staging_target": "DI picchi -10 a -6 dBFS; calibra NAM Input dBu",
+          "slots": [
+            {
+              "slot_order": 0,
+              "stage": "S1_CLEANUP",
+              "plugin_id": "logic-noise-gate",
+              "plugin_name": "Logic Noise Gate (Tight)",
+              "logic_menu_path": "Dynamics > Noise Gate",
+              "role": "Chiusura rapidissima sugli stop moderni",
+              "parameters": [
+                { "name": "Threshold", "value": "Tarare sul DI", "safe_range": "-48 to -38 dB", "classification": "SOURCE_DEPENDENT" },
+                { "name": "Reduction / Atk / Hold / Rel", "value": "-65 dB / 1.5 ms / 25 ms / 60 ms", "safe_range": "Red -70/-50 dB, Rel 45-80 ms", "classification": "FIXED" },
+                { "name": "Side Chain Filter", "value": "HPF 180 Hz / LPF 4.5 kHz", "safe_range": "HPF 160-200 Hz", "classification": "FIXED" }
+              ]
+            },
+            {
+              "slot_order": 1,
+              "stage": "S2_TONE_AMP",
+              "plugin_id": "chow-byod",
+              "plugin_name": "Chowdhury DSP BYOD (Tube Screamer Boost)",
+              "logic_menu_path": "Audio Units > Chowdhury DSP > BYOD",
+              "role": "Taglia i sub pre-amp (~720 Hz hump) e serra istantaneamente i palm mute",
+              "parameters": [
+                { "name": "Module Chain", "value": "Input -> Tube Screamer -> Output", "safe_range": "Tube Screamer", "classification": "FIXED" },
+                { "name": "Drive", "value": "0% (minimo)", "safe_range": "0%", "classification": "FIXED" },
+                { "name": "Level", "value": "88% (~ore 3-4)", "safe_range": "80% - 95%", "classification": "SOURCE_DEPENDENT" },
+                { "name": "Tone", "value": "60% (~ore 1)", "safe_range": "55% - 65%", "classification": "TASTE" }
+              ]
+            },
+            {
+              "slot_order": 2,
+              "stage": "S2_TONE_AMP",
+              "plugin_id": "neural-amp-modeler",
+              "plugin_name": "Neural Amp Modeler (NAM)",
+              "logic_menu_path": "Audio Units > Steven Atkinson > NeuralAmpModeler",
+              "role": "High-gain moderno 5150 / Dual Rectifier + IR Mesa 4x12 V30",
+              "external_resources": [
+                "TONE3000.com .nam search: 'Peavey 5150 Block Letter Red boosted calibrated', 'EVH 5150 III Red/Blue calibrated', 'Mesa Dual Rectifier Rev G Modern TS9 calibrated'",
+                "TONE3000.com Cab IR (.wav) search: 'Mesa Oversized 4x12 V30 SM57', 'Mesa Traditional 4x12 V30 SM57 MD421'"
+              ],
+              "fallback_alternative": {
+                "plugin_id": "logic-amp-designer",
+                "plugin_name": "Logic Amp Designer (Modern American Stack / High Octane Stack)",
+                "logic_menu_path": "Amps and Pedals > Amp Designer",
+                "quick_settings": "Modern American Stack + Modern American 4x12 + Dynamic 57, Gain 6.5, Bass 4.5, Mid 6.0, Treble 6.2, Pres 6.0, Reverb OFF"
+              },
+              "parameters": [
+                { "name": "Input Calibration", "value": "dBu max scheda (es. +12 dBu)", "safe_range": "Match interfaccia", "classification": "SOURCE_DEPENDENT" },
+                { "name": "Output", "value": "Match L/R a -16 dBFS RMS", "safe_range": "-17 to -15 dBFS RMS", "classification": "SOURCE_DEPENDENT", "target_meter": "-16 dBFS RMS identico tra L e R" }
+              ]
+            },
+            {
+              "slot_order": 3,
+              "stage": "S1_CLEANUP",
+              "plugin_id": "logic-channel-eq",
+              "plugin_name": "Logic Channel EQ (Post-Cab Surgical)",
+              "logic_menu_path": "EQ > Channel EQ",
+              "role": "Rimozione risonanze cab e confini di banda puliti",
+              "parameters": [
+                { "name": "HPF / LPF", "value": "HPF 85 Hz (24 dB/oct) / LPF 10.5 kHz (24 dB/oct)", "safe_range": "HPF 80-90 Hz / LPF 10-11.5 kHz", "classification": "FIXED" },
+                { "name": "Boxy Low-Mid Trim", "value": "420 Hz, -2.0 dB, Q 2.0", "safe_range": "350-480 Hz, -1.5 to -2.5 dB", "classification": "SOURCE_DEPENDENT" },
+                { "name": "Cab Whistle Notch", "value": "4.2 kHz, -3.0 dB, Q 6.0", "safe_range": "4.0-4.6 kHz, -2 to -4 dB", "classification": "SOURCE_DEPENDENT" }
+              ]
+            }
+          ]
+        }
+      ],
+      "fallback_channels": [
+        {
+          "strip_id": "C2_fallback_out_of_box",
+          "strip_name": "GTR RHYTHM L/R — Fallback Out-of-the-Box (BYOD + Amp Designer / Boogex)",
+          "logic_track_type": "audio_track",
+          "panning": "100% Left / 100% Right",
+          "gain_staging_target": "-18 dBFS RMS",
+          "slots": [
+            {
+              "slot_order": 1,
+              "stage": "S2_TONE_AMP",
+              "plugin_id": "chow-byod",
+              "plugin_name": "Chowdhury DSP BYOD",
+              "logic_menu_path": "Audio Units > Chowdhury DSP > BYOD",
+              "role": "Tube Screamer (Drive 0%, Level 85%, Tone 60%)",
+              "parameters": [
+                { "name": "Drive / Level / Tone", "value": "0% / 85% / 60%", "safe_range": "Drive 0%", "classification": "FIXED" }
+              ]
+            },
+            {
+              "slot_order": 2,
+              "stage": "S2_TONE_AMP",
+              "plugin_id": "logic-amp-designer",
+              "plugin_name": "Logic Amp Designer (o Voxengo Boogex)",
+              "logic_menu_path": "Amps and Pedals > Amp Designer",
+              "role": "High-gain moderno pronto subito",
+              "fallback_alternative": {
+                "plugin_id": "voxengo-boogex",
+                "plugin_name": "Voxengo Boogex",
+                "logic_menu_path": "Audio Units > Voxengo > Boogex",
+                "quick_settings": "BYOD Tube Screamer -> Metal Face -> Boogex Amp OFF (o Drive 50%), Cab 4x12 closed-back integrato, Wet 100%"
+              },
+              "parameters": [
+                { "name": "Model / Cab / Mic", "value": "Modern American Stack (o High Octane Stack) / Modern American 4x12 / Dynamic 57", "safe_range": "Modern American / High Octane", "classification": "FIXED" },
+                { "name": "Tone Controls", "value": "Gain 6.5, Bass 4.5, Mid 6.0, Treble 6.2, Pres 6.0, Master 5.5, Reverb OFF", "safe_range": "Gain 6.0-7.0", "classification": "SOURCE_DEPENDENT" }
+              ]
+            }
+          ]
+        }
+      ],
+      "troubleshooting": [
+        { "symptom": "Chug in palm-mute soffocano il basso", "diagnosis": "Energia eccessiva 160-280 Hz", "actions": ["Alza HPF a 90 Hz e verifica BYOD Tube Screamer attivo con Drive 0%.", "Spingi TDR Nova Band I (220 Hz) sul Rhythm Bus a -3/-5 dB GR solo sui palm mute."] },
+        { "symptom": "Sabbia digitale 4-8 kHz", "diagnosis": "Gain troppo alto o fischio cabinet", "actions": ["Abbassa LPF a 9.5-10 kHz (24 dB/oct), fai notch a 4.2 kHz (-3.5 dB, Q 6) e riduci il Gain del 10-15%."] },
+        { "symptom": "Chitarre mascherano voce e crack del rullante", "diagnosis": "Scontro nei 2.2-3.5 kHz", "actions": ["Collega il Lead Vocal Bus all'Ext Sidechain di TDR Nova sul Rhythm Bus (Band II 2.8 kHz, -2.5/-3.5 dB GR)."] },
+        { "symptom": "Chitarre povere nei ritornelli", "diagnosis": "Troppi tagli statici a 400 Hz o basso grit troppo basso", "actions": ["Sposta i tagli sui 400 Hz da statici a dinamici in TDR Nova e verifica che la traccia Bass Grit riempia i 150-800 Hz."] },
+        { "symptom": "Collasso in mono usando 5150 L / Recto R", "diagnosis": "IR con delay di propagazione differenti", "actions": ["Controlla Voxengo Correlometer: se 150-400 Hz scende sotto +0.2, usa IR minimum-phase allineati o inverti polarità su un IR."] }
+      ]
+    },
+    {
+      "id": "C3_easycore_quad_wall",
+      "name": "Easycore Quad-Track Wall (4 Take — Contrasting Amps)",
+      "intensity": "aggressive_easycore",
+      "reference_artists": ["A Day To Remember", "Four Year Strong", "Chunk! No, Captain Chunk!", "NASKA Breakdown"],
+      "sonic_goal": "Muro quad-tracked monumentale e iper-articolato per ritornelli esplosivi e breakdown pesanti: 4 take reali, gain ridotto del 25-35% per traccia e coppia di ampli complementari.",
+      "logic_architecture": "4 Tracce Audio Mono reali: Coppia A (100% L/R, tight 5150) + Coppia B (75-80% L/R, thick JCM800/Recto a -3 dB sotto Coppia A, filtrata più stretta) → Summing Stack GTR_RHYTHM_BUS.",
+      "tracking_discipline": "REGOLA FERREA QUAD: riduci il Gain del 25-35% per ogni traccia (~4.0-5.0/10) e allinea i 4 DI entro ±5-8 ms sui breakdown! Automatizza Mute su Coppia B nelle strofe e sbloccala nei ritornelli/breakdown.",
+      "bpm_dependent_rules": [
+        "Noise Gate ultra-veloce: Attack 1 ms, Hold 15 ms, Release 35-65 ms per stop a ghigliottina nei breakdown.",
+        "TDR Nova Palm-Mute Clamp sul Bus: Attack 6-10 ms, Release 50-75 ms (fino a -5/-6 dB GR sui chug pesanti)."
+      ],
+      "channels": [
+        {
+          "strip_id": "C3_pair_a_outer",
+          "strip_name": "GTR QUAD PAIR A — Outer Tight Core (100% L/R)",
+          "logic_track_type": "audio_track",
+          "panning": "100% Left / 100% Right",
+          "gain_staging_target": "-18 dBFS RMS per singola traccia (25-35% MENO gain rispetto a C2!)",
+          "slots": [
+            {
+              "slot_order": 1,
+              "stage": "S1_CLEANUP",
+              "plugin_id": "logic-noise-gate",
+              "plugin_name": "Logic Noise Gate (Breakdown Tight)",
+              "logic_menu_path": "Dynamics > Noise Gate",
+              "role": "Evita 4× accumulo di fruscio negli stop breakdown",
+              "parameters": [
+                { "name": "Threshold / Red / Atk / Hold / Rel", "value": "-40 dB / -75 dB / 1 ms / 15 ms / 45 ms", "safe_range": "Thresh -45/-35 dB, Rel 35-65 ms", "classification": "SOURCE_DEPENDENT" }
+              ]
+            },
+            {
+              "slot_order": 2,
+              "stage": "S2_TONE_AMP",
+              "plugin_id": "chow-byod",
+              "plugin_name": "Chowdhury DSP BYOD (Tight TS)",
+              "logic_menu_path": "Audio Units > Chowdhury DSP > BYOD",
+              "role": "Massima articolazione sugli attacchi",
+              "parameters": [
+                { "name": "Tube Screamer", "value": "Drive 0%, Level 90%, Tone 65%", "safe_range": "Drive 0%, Level 85-95%", "classification": "FIXED" }
+              ]
+            },
+            {
+              "slot_order": 3,
+              "stage": "S2_TONE_AMP",
+              "plugin_id": "neural-amp-modeler",
+              "plugin_name": "Neural Amp Modeler (NAM — Tight 5150 Mid-Gain)",
+              "logic_menu_path": "Audio Units > Steven Atkinson > NeuralAmpModeler",
+              "role": "Voicing A: serrato e definito nei medio-alti",
+              "external_resources": [
+                "TONE3000.com .nam search: 'EVH 5150 III Blue channel boosted calibrated' o 'Peavey 5150 crunch/mid-gain boosted'",
+                "TONE3000.com Cab IR search: 'Mesa OS 4x12 V30 SM57 tight'"
+              ],
+              "fallback_alternative": {
+                "plugin_id": "logic-amp-designer",
+                "plugin_name": "Logic Amp Designer (Modern American Stack — Gain ridotto)",
+                "logic_menu_path": "Amps and Pedals > Amp Designer",
+                "quick_settings": "Modern American Stack, Gain 5.0 (ridotto!), Bass 4.0, Mid 6.0, Treble 6.0, Pres 5.5, Modern American 4x12, Dynamic 57"
+              },
+              "parameters": [
+                { "name": "Gain Rule / Output", "value": "Gain -30% vs Double-Track / Output -18 dBFS RMS", "safe_range": "-19 to -17 dBFS RMS", "classification": "FIXED" }
+              ]
+            },
+            {
+              "slot_order": 4,
+              "stage": "S1_CLEANUP",
+              "plugin_id": "logic-channel-eq",
+              "plugin_name": "Logic Channel EQ (Pair A)",
+              "logic_menu_path": "EQ > Channel EQ",
+              "role": "Confini stretti per lasciare sub a cassa e basso",
+              "parameters": [
+                { "name": "HPF / LPF / Fizz", "value": "HPF 90 Hz (24 dB/oct) / LPF 11 kHz (24 dB/oct) / Notch 4.2 kHz -2.5 dB Q 6", "safe_range": "HPF 85-95 Hz", "classification": "FIXED" }
+              ]
+            }
+          ]
+        },
+        {
+          "strip_id": "C3_pair_b_inner",
+          "strip_name": "GTR QUAD PAIR B — Inner Thick Texture (75-80% L/R, -3 dB)",
+          "logic_track_type": "audio_track",
+          "panning": "78% Left / 78% Right (fader -3.0 dB sotto Pair A)",
+          "gain_staging_target": "-21 dBFS RMS per singola traccia (bandpass più stretto per zero fango)",
+          "slots": [
+            {
+              "slot_order": 1,
+              "stage": "S1_CLEANUP",
+              "plugin_id": "logic-noise-gate",
+              "plugin_name": "Logic Noise Gate",
+              "logic_menu_path": "Dynamics > Noise Gate",
+              "role": "Gate sincronizzato agli stop",
+              "parameters": [
+                { "name": "Threshold / Red / Rel", "value": "-40 dB / -75 dB / 45 ms", "safe_range": "-45/-35 dB", "classification": "SOURCE_DEPENDENT" }
+              ]
+            },
+            {
+              "slot_order": 2,
+              "stage": "S2_TONE_AMP",
+              "plugin_id": "neural-amp-modeler",
+              "plugin_name": "Neural Amp Modeler (NAM — Contrasting JCM800 / Recto)",
+              "logic_menu_path": "Audio Units > Steven Atkinson > NeuralAmpModeler",
+              "role": "Voicing B complementare: crunch grosso e medi caldi (ampli e IR DIVERSI da Pair A!)",
+              "external_resources": [
+                "TONE3000.com .nam search: 'Marshall JCM800 2203 boosted calibrated' o 'Mesa Dual Rectifier moderate gain'",
+                "TONE3000.com Cab IR search: 'Orange PPC412 V30 SM57' o 'Marshall 1960 G12T-75 V30 blend'"
+              ],
+              "fallback_alternative": {
+                "plugin_id": "logic-amp-designer",
+                "plugin_name": "Logic Amp Designer (Modern British Stack — JCM800)",
+                "logic_menu_path": "Amps and Pedals > Amp Designer",
+                "quick_settings": "Modern British Stack, Gain 4.8, Mid 7.0, Modern British 4x12 (oppure BYOD Metal Face -> Voxengo Boogex IR caldo)"
+              },
+              "parameters": [
+                { "name": "Gain Rule / Output", "value": "Crunch moderato / Output -21 dBFS RMS (-3 dB sotto Pair A)", "safe_range": "-22 to -20 dBFS RMS", "classification": "FIXED" }
+              ]
+            },
+            {
+              "slot_order": 3,
+              "stage": "S1_CLEANUP",
+              "plugin_id": "logic-channel-eq",
+              "plugin_name": "Logic Channel EQ (Pair B Tight Bandpass)",
+              "logic_menu_path": "EQ > Channel EQ",
+              "role": "Passa-banda più stretto così Pair B ingrossa i medi senza gonfiare sub né piatti",
+              "parameters": [
+                { "name": "HPF / LPF", "value": "HPF 120 Hz (24 dB/oct) / LPF 8.5 kHz (24 dB/oct)", "safe_range": "HPF 110-130 Hz / LPF 8.0-9.0 kHz", "classification": "FIXED" },
+                { "name": "Low-Mid Trim", "value": "420 Hz, -2.0 dB, Q 2.0", "safe_range": "350-500 Hz, -1.5 to -3.0 dB", "classification": "SOURCE_DEPENDENT" }
+              ]
+            }
+          ]
+        }
+      ],
+      "troubleshooting": [
+        { "symptom": "Breakdown esplodono nei medio-bassi", "diagnosis": "4 tracce sommano 4× energia a 180-280 Hz", "actions": ["Alza HPF di Pair B a 130 Hz e verifica che Pair B sia -3/-4 dB sotto Pair A.", "Spingi TDR Nova Band I (210 Hz) sul Rhythm Bus fino a -5/-6 dB GR sui chug."] },
+        { "symptom": "Muro di rumore bianco / fizz 4-8 kHz", "diagnosis": "Troppo gain su 4 tracce contemporanee", "actions": ["Abbassa il Gain del 25% su tutte e 4 le tracce e chiudi LPF di Pair B a 7.5-8.0 kHz."] },
+        { "symptom": "Il quad divora voce e rullante", "diagnosis": "Pair B occupa il centro-medi durante le strofe", "actions": ["Muta Pair B nelle strofe e riaprilo solo nei ritornelli/breakdown; abbassa Pair B di -2 dB sotto la voce."] },
+        { "symptom": "Il quad suona più debole del double-track", "diagnosis": "Timing DI disallineato tra le 4 take o troppo gain", "actions": ["Riallinea gli attacchi DI delle 4 take entro ±5 ms sui palm mute e riduci il gain per ridare vita al plettro."] },
+        { "symptom": "Comb filtering in mono", "diagnosis": "Pair A e Pair B usano lo stesso ampli/IR o fase opposta", "actions": ["Usa ampli e IR DIVERSI tra Pair A e Pair B, pan Pair B a 75-80% e verifica Correlometer > +0.3."] }
+      ]
+    }
+  ],
+  "shared_buses": [
+    {
+      "strip_id": "BUS_C_GTR_RHYTHM",
+      "strip_name": "GTR_RHYTHM_BUS (Summing Track Stack Master)",
+      "logic_track_type": "summing_stack_master",
+      "panning": "Stereo",
+      "gain_staging_target": "-12 a -10 dBFS RMS (picchi -6 dBFS) in ingresso Bus",
+      "slots": [
+        {
+          "slot_order": 1,
+          "stage": "S1_CLEANUP",
+          "plugin_id": "logic-channel-eq",
+          "plugin_name": "Logic Channel EQ (Master Boundaries)",
+          "logic_menu_path": "EQ > Channel EQ",
+          "role": "Confini definitivi per cassa/basso sotto e piatti sopra",
+          "parameters": [
+            { "name": "HPF / LPF", "value": "HPF 80 Hz (90 Hz Drop C/B, 24 dB/oct) / LPF 11 kHz (24 dB/oct)", "safe_range": "HPF 75-95 Hz / LPF 10-12 kHz", "classification": "FIXED" }
+          ]
+        },
+        {
+          "slot_order": 2,
+          "stage": "S5_DYNAMIC_EQ_DEESS",
+          "plugin_id": "tdr-nova",
+          "plugin_name": "TDR Nova (Palm-Mute Tamer + Vocal Pocket)",
+          "logic_menu_path": "Audio Units > Tokyo Dawn Labs > TDR Nova",
+          "role": "Mossa firma Andrew Wade / Will Putney: frena i chug e apre un varco per la voce solo quando canta",
+          "open_format_ref": "presets/open_format/tdr_nova/C_guitar_rhythm_bus.xml",
+          "parameters": [
+            { "name": "Band I (Palm-Mute Tamer)", "value": "230 Hz Bell, Q 1.5, Gain 0 dB, Dyn ON, Ratio 3.5:1, Atk 10 ms, Rel 75 ms", "safe_range": "180-320 Hz, -2.5 to -5.0 dB GR solo sui palm mute", "classification": "SOURCE_DEPENDENT", "target_meter": "-3 a -5 dB GR sui chug, 0 dB sugli accordi aperti" },
+            { "name": "Band II (Vocal Pocket — Ext SC Lead)", "value": "2.8 kHz Bell, Q 1.4, Gain 0 dB, Dyn ON (Ext SC = VOX LEAD), Ratio 2.5:1, Atk 12 ms, Rel 100 ms", "safe_range": "2.0-3.5 kHz, -1.5 to -3.5 dB GR", "classification": "SOURCE_DEPENDENT", "target_meter": "-2 a -3 dB GR solo quando entra la voce" },
+            { "name": "Band III (Harshness Safety)", "value": "4.5 kHz Bell, Q 2.5, Gain 0 dB, Dyn ON, Ratio 3:1", "safe_range": "4.0-5.5 kHz, -1.5 to -2.5 dB GR", "classification": "SOURCE_DEPENDENT" }
+          ]
+        },
+        {
+          "slot_order": 3,
+          "stage": "S3_DYNAMICS",
+          "plugin_id": "tdr-kotelnikov",
+          "plugin_name": "TDR Kotelnikov (Subtle Bus Glue)",
+          "logic_menu_path": "Audio Units > Tokyo Dawn Labs > TDR Kotelnikov",
+          "role": "Incolla L/R (o Quad) in un unico muro coeso senza schiacciare il plettro",
+          "parameters": [
+            { "name": "RATIO / ATK / REL PEAK / REL RMS", "value": "2.2:1 / 20 ms / 40 ms / 120 ms", "safe_range": "2:1-2.5:1 / 15-30 ms", "classification": "FIXED" },
+            { "name": "SC HP FREQ / STEREO SENS", "value": "140 Hz / 90%", "safe_range": "SC HP 120-160 Hz", "classification": "FIXED" },
+            { "name": "THRESHOLD", "value": "Tarare su meter", "safe_range": "-20 to -10 dB", "classification": "SOURCE_DEPENDENT", "target_meter": "1.0-2.0 dB GR max" }
+          ]
+        },
+        {
+          "slot_order": 4,
+          "stage": "S4_CHARACTER",
+          "plugin_id": "klanghelm-ivgi2",
+          "plugin_name": "Klanghelm IVGI2 (Console Polish — opzionale)",
+          "logic_menu_path": "Audio Units > Klanghelm > IVGI2",
+          "role": "Coesione da trasformatore analogico su IR digitali",
+          "optional": true,
+          "parameters": [
+            { "name": "DRIVE / ASYM MIX / RESPONSE", "value": "Drive 1.0 / Asym 6.5 / Response +0.15", "safe_range": "Drive 0.5 - 1.5", "classification": "TASTE" }
+          ]
+        },
+        {
+          "slot_order": 5,
+          "stage": "S7_SAFETY_METER",
+          "plugin_id": "voxengo-correlometer",
+          "plugin_name": "Voxengo Correlometer",
+          "logic_menu_path": "Audio Units > Voxengo > Correlometer",
+          "role": "Verifica sicurezza mono multibanda",
+          "parameters": [
+            { "name": "Target Correlation", "value": "+0.30 a +0.85 (verde)", "safe_range": "> +0.30", "classification": "FIXED", "target_meter": "Nessuna banda stabile < 0" }
+          ]
+        },
+        {
+          "slot_order": 6,
+          "stage": "S7_SAFETY_METER",
+          "plugin_id": "voxengo-span",
+          "plugin_name": "Voxengo SPAN",
+          "logic_menu_path": "Audio Units > Voxengo > SPAN",
+          "role": "Verifica bilanciamento corpo 120-250 Hz e pulizia > 6 kHz",
+          "parameters": [
+            { "name": "Slope", "value": "4.5 dB/oct", "safe_range": "4.5 dB/oct", "classification": "FIXED" }
+          ]
+        }
+      ]
+    }
+  ],
+  "shared_aux_sends": [],
+  "optional_tier_b_upgrades": [
+    {
+      "plugin_name": "Ignite Amps Emissary + NadIR",
+      "replaces_or_augments": "Alternativa high-gain diretta a NAM senza cercare profili .nam esterni",
+      "usage_note": "Usa il canale Lead (Gain 4.5-5.5 per C2, 3.5-4.5 per C3) + NadIR in dual-cab blend (70% Mesa V30 SM57 + 30% MD421)."
+    }
+  ],
+  "logic_save_guide": {
+    "cst_paths": [
+      "~/Music/Audio Music Apps/Channel Strip Settings/Track/PopPunk/C_Guitar_Rhythm/"
+    ],
+    "patch_paths": [
+      "~/Music/Audio Music Apps/Patches/Audio/PopPunk/C_Guitar_Rhythm/"
+    ],
+    "steps": [
+      "Crea le 2 tracce (o 4 per Quad C3) Mono DI e raggruppale in un Summing Track Stack chiamato GTR_RHYTHM_BUS.",
+      "Inserisci la chain per-traccia (BYOD + NAM oppure Fallback Amp Designer/Boogex) su ciascuna sub-traccia e incolla l'XML di TDR Nova sul Master Bus.",
+      "Salva la singola traccia come .cst e l'intero Summing Stack (sub-tracce pannate + Bus Master) come .patch dalla Library (Y)."
+    ]
+  }
+}

@@ -1,0 +1,375 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://poppunk-au-studio-manager.local/schemas/chain_preset.schema.json",
+  "title": "Logic Pro Pop Punk Chain Preset Collection",
+  "description": "Schema rigoroso per i preset di chain Logic Pro (categorie A-E) basati sui 24 plugin freeware scaricati + Stock Logic Pro.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "category_code",
+    "category_name",
+    "category_slug",
+    "target_daw",
+    "authorized_plugin_policy",
+    "variants",
+    "shared_aux_sends",
+    "logic_save_guide"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "category_code": {
+      "type": "string",
+      "enum": ["A", "B", "C", "D", "E"]
+    },
+    "category_name": {
+      "type": "string",
+      "minLength": 3
+    },
+    "category_slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "target_daw": {
+      "type": "string",
+      "const": "Logic Pro (macOS Apple Silicon AU)"
+    },
+    "authorized_plugin_policy": {
+      "type": "string",
+      "const": "24_downloaded_freeware_plus_logic_stock_zero_trial"
+    },
+    "variants": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "$ref": "#/$defs/ChainVariant"
+      }
+    },
+    "shared_buses": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ChannelStrip"
+      }
+    },
+    "shared_aux_sends": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/AuxBus"
+      }
+    },
+    "source_adaptation_guide": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source_profile", "characteristics", "adjustments"],
+        "additionalProperties": false,
+        "properties": {
+          "source_profile": { "type": "string" },
+          "characteristics": { "type": "string" },
+          "adjustments": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "optional_tier_b_upgrades": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["plugin_name", "replaces_or_augments", "usage_note"],
+        "additionalProperties": false,
+        "properties": {
+          "plugin_name": { "type": "string" },
+          "replaces_or_augments": { "type": "string" },
+          "usage_note": { "type": "string" }
+        }
+      }
+    },
+    "logic_save_guide": {
+      "type": "object",
+      "required": ["cst_paths", "patch_paths", "steps"],
+      "additionalProperties": false,
+      "properties": {
+        "cst_paths": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "patch_paths": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 3,
+          "items": { "type": "string" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "AuthorizedPluginId": {
+      "type": "string",
+      "description": "Solo i 24 plugin freeware scaricati in downloads/ + Stock Logic Pro (ValhallaFutureVerb demo ESCLUSO).",
+      "enum": [
+        "manual-clip-gain",
+        "auburn-couture",
+        "auburn-graillon",
+        "auburn-panagement",
+        "surge-xt",
+        "tal-chorus-lx",
+        "tal-filter-2",
+        "valhalla-freqecho",
+        "valhalla-spacemodulator",
+        "dragonfly-plate",
+        "dragonfly-room",
+        "dragonfly-hall",
+        "dragonfly-early-reflections",
+        "tal-reverb-4",
+        "voxengo-correlometer",
+        "voxengo-span",
+        "voxengo-tubeamp",
+        "chow-byod",
+        "neural-amp-modeler",
+        "voxengo-boogex",
+        "klanghelm-ivgi2",
+        "klanghelm-mjucjr",
+        "tdr-kotelnikov",
+        "tdr-molotok",
+        "tdr-nova",
+        "vital-synth",
+        "youlean-loudness-meter",
+        "khs-gate",
+        "khs-compressor",
+        "khs-limiter",
+        "khs-clipper",
+        "khs-transient-shaper",
+        "khs-distortion",
+        "khs-delay",
+        "khs-reverb",
+        "khs-haas",
+        "khs-stereo",
+        "khs-filter",
+        "khs-3band-eq",
+        "khs-gain",
+        "logic-gain",
+        "logic-channel-eq",
+        "logic-compressor",
+        "logic-deesser-2",
+        "logic-noise-gate",
+        "logic-overdrive",
+        "logic-phat-fx",
+        "logic-stereo-delay",
+        "logic-tape-delay",
+        "logic-chromaverb",
+        "logic-space-designer",
+        "logic-amp-designer",
+        "logic-pedalboard",
+        "logic-limiter",
+        "logic-adaptive-limiter"
+      ]
+    },
+    "SignalStage": {
+      "type": "string",
+      "enum": [
+        "S0_PREP",
+        "S1_CLEANUP",
+        "S2_TONE_AMP",
+        "S3_DYNAMICS",
+        "S4_CHARACTER",
+        "S5_DYNAMIC_EQ_DEESS",
+        "S6_SPACE_MOD",
+        "S7_SAFETY_METER"
+      ]
+    },
+    "IntensityLevel": {
+      "type": "string",
+      "enum": [
+        "classic_organic",
+        "modern_punchy",
+        "aggressive_easycore",
+        "multi_intensity"
+      ]
+    },
+    "ParamClassification": {
+      "type": "string",
+      "enum": ["FIXED", "SOURCE_DEPENDENT", "TASTE"]
+    },
+    "ParameterSetting": {
+      "type": "object",
+      "required": ["name", "value", "safe_range", "classification"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "value": { "type": "string" },
+        "safe_range": { "type": "string" },
+        "classification": { "$ref": "#/$defs/ParamClassification" },
+        "target_meter": { "type": "string" },
+        "bpm_formula": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    },
+    "PluginSlot": {
+      "type": "object",
+      "required": [
+        "slot_order",
+        "stage",
+        "plugin_id",
+        "plugin_name",
+        "logic_menu_path",
+        "role",
+        "parameters"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "slot_order": { "type": "integer", "minimum": 0 },
+        "stage": { "$ref": "#/$defs/SignalStage" },
+        "plugin_id": { "$ref": "#/$defs/AuthorizedPluginId" },
+        "plugin_name": { "type": "string" },
+        "logic_menu_path": { "type": "string" },
+        "role": { "type": "string" },
+        "optional": { "type": "boolean", "default": false },
+        "fallback_alternative": {
+          "type": "object",
+          "required": ["plugin_id", "plugin_name", "logic_menu_path", "quick_settings"],
+          "additionalProperties": false,
+          "properties": {
+            "plugin_id": { "$ref": "#/$defs/AuthorizedPluginId" },
+            "plugin_name": { "type": "string" },
+            "logic_menu_path": { "type": "string" },
+            "quick_settings": { "type": "string" }
+          }
+        },
+        "parameters": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/ParameterSetting" }
+        },
+        "free_edition_guard": { "type": "string" },
+        "external_resources": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "open_format_ref": { "type": "string" }
+      }
+    },
+    "SendAssignment": {
+      "type": "object",
+      "required": ["aux_id", "send_level_db", "mode", "classification"],
+      "additionalProperties": false,
+      "properties": {
+        "aux_id": { "type": "string" },
+        "send_level_db": { "type": "string" },
+        "mode": { "type": "string", "enum": ["Post-Fader", "Pre-Fader", "Automated Throw"] },
+        "classification": { "$ref": "#/$defs/ParamClassification" },
+        "notes": { "type": "string" }
+      }
+    },
+    "ChannelStrip": {
+      "type": "object",
+      "required": ["strip_id", "strip_name", "logic_track_type", "gain_staging_target", "slots"],
+      "additionalProperties": false,
+      "properties": {
+        "strip_id": { "type": "string" },
+        "strip_name": { "type": "string" },
+        "logic_track_type": {
+          "type": "string",
+          "enum": ["audio_track", "summing_stack_master", "sub_bus", "stereo_kit"]
+        },
+        "panning": { "type": "string" },
+        "gain_staging_target": { "type": "string" },
+        "slots": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/PluginSlot" }
+        },
+        "sends": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/SendAssignment" }
+        }
+      }
+    },
+    "AuxBus": {
+      "type": "object",
+      "required": ["aux_id", "aux_name", "purpose", "output_routing", "slots"],
+      "additionalProperties": false,
+      "properties": {
+        "aux_id": { "type": "string" },
+        "aux_name": { "type": "string" },
+        "purpose": { "type": "string" },
+        "output_routing": { "type": "string" },
+        "default_fader_blend": { "type": "string" },
+        "slots": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/PluginSlot" }
+        }
+      }
+    },
+    "TroubleshootingItem": {
+      "type": "object",
+      "required": ["symptom", "diagnosis", "actions"],
+      "additionalProperties": false,
+      "properties": {
+        "symptom": { "type": "string" },
+        "diagnosis": { "type": "string" },
+        "actions": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "ChainVariant": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "intensity",
+        "reference_artists",
+        "sonic_goal",
+        "logic_architecture",
+        "bpm_dependent_rules",
+        "channels",
+        "troubleshooting"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-E][0-9]_[a-z0-9_]+$" },
+        "name": { "type": "string" },
+        "intensity": { "$ref": "#/$defs/IntensityLevel" },
+        "reference_artists": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        },
+        "sonic_goal": { "type": "string" },
+        "logic_architecture": { "type": "string" },
+        "tracking_discipline": { "type": "string" },
+        "bpm_dependent_rules": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        },
+        "channels": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/ChannelStrip" }
+        },
+        "fallback_channels": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ChannelStrip" }
+        },
+        "troubleshooting": {
+          "type": "array",
+          "minItems": 5,
+          "items": { "$ref": "#/$defs/TroubleshootingItem" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,632 @@
+{
+  "schema_version": "1.0.0",
+  "category_code": "E",
+  "category_name": "Drum Pop Punk (Summing Stack Multi-Traccia + Stereo Kit)",
+  "category_slug": "drums_poppunk",
+  "target_daw": "Logic Pro (macOS Apple Silicon AU)",
+  "authorized_plugin_policy": "24_downloaded_freeware_plus_logic_stock_zero_trial",
+  "variants": [
+    {
+      "id": "E1_summing_stack_multitrack",
+      "name": "Complete Summing Track Stack (Multi-Track Studio Architecture)",
+      "intensity": "multi_intensity",
+      "reference_artists": ["Blink-182 (Classic)", "All Time Low / Neck Deep (Modern)", "A Day To Remember / NASKA (Easycore)"],
+      "sonic_goal": "Architettura batteria professionale Pop Punk / Easycore su Logic Pro: Kick sub+click, Snare esplosivo con clipping pulito, Toms privi di bleed, Overheads controllati dinamicamente, Room schiacciate, Parallel Smash Bus e Drum Bus SSL glue.",
+      "logic_architecture": "Summing Track Stack (DRUM_BUS_MASTER) contenente sub-tracce Kick, Snare, Toms, Overheads/Hat, Room + Aux Bus 11 (Parallel Smash) e Aux Bus 12 (Snare Plate) instradati DENTRO il Summing Stack.",
+      "tracking_discipline": "Allinea polarità di Kick, Snare e Toms rispetto agli Overheads (Correlometer > +0.4). Taglia manualmente il silenzio tra i fill dei Toms (strip silence + fade 5 ms in / 200-350 ms out).",
+      "bpm_dependent_rules": [
+        "Snare Plate Decay (RT60): circa 1.8 x (60000 / BPM) -> 160 BPM: 0.70-0.85 s | 170 BPM: 0.65-0.78 s | 180 BPM: 0.58-0.70 s | 190 BPM: 0.52-0.65 s.",
+        "Kick/Snare Compressor Release: <= 0.35 x (30000 / BPM) -> 160 BPM: 55-75 ms | 170 BPM: 50-70 ms | 180 BPM: 45-60 ms | 190 BPM: 38-55 ms.",
+        "Parallel Smash Release: 35-50 ms (160 BPM) fino a 15-25 ms (190-195 BPM).",
+        "Half-Time Breakdown (Easycore): automatizza Snare Plate Decay +0.40 s e Send +2.5 dB durante i breakdown dimezzati."
+      ],
+      "channels": [
+        {
+          "strip_id": "E1_kick",
+          "strip_name": "DRUM 01 — KICK (In/Out o Sampler)",
+          "logic_track_type": "audio_track",
+          "panning": "Center (0)",
+          "gain_staging_target": "Picchi -10 a -8 dBFS (-18 dBFS RMS); controlla polarità vs Overheads",
+          "slots": [
+            {
+              "slot_order": 1,
+              "stage": "S1_CLEANUP",
+              "plugin_id": "logic-channel-eq",
+              "plugin_name": "Logic Channel EQ (Kick Sculpt)",
+              "logic_menu_path": "EQ > Channel EQ",
+              "role": "Sub pulito, scavo fango 320-420 Hz, LPF anti-bleed piatti + boost punch/click",
+              "parameters": [
+                { "name": "HPF / LPF", "value": "HPF 28 Hz (24 dB/oct; Classic 25 / Easy 32) / LPF 11 kHz (12 dB/oct)", "safe_range": "HPF 20-35 Hz / LPF 9-14 kHz", "classification": "FIXED" },
+                { "name": "Mud/Box Scoop", "value": "380 Hz Q 1.8: -3.5 dB (Classic) / -5.5 dB (Modern) / -7.5 dB (Easycore)", "safe_range": "300-450 Hz, -2 to -9 dB", "classification": "SOURCE_DEPENDENT" },
+                { "name": "Sub Punch Boost", "value": "62 Hz Q 1.4: +2.5 dB (Classic) / +3.5 dB (Modern) / +4.5 dB (Easycore)", "safe_range": "55-75 Hz, +1 to +6 dB", "classification": "SOURCE_DEPENDENT" },
+                { "name": "Beater Click Boost", "value": "4.5 kHz Q 1.5: +2.5 dB (Classic 3.5k) / +4.5 dB (Modern) / +6.0 dB (Easy 5.5k)", "safe_range": "3.5-6.5 kHz, +1 to +8 dB", "classification": "TASTE" }
+              ]
+            },
+            {
+              "slot_order": 2,
+              "stage": "S2_TONE_AMP",
+              "plugin_id": "auburn-couture",
+              "plugin_name": "Auburn Sounds Couture (Free)",
+              "logic_menu_path": "Audio Units > Auburn Sounds > Couture",
+              "role": "Enfatizza attacco del battente senza alzare bleed o sustain",
+              "free_edition_guard": "Usa SOLO SHARPEN / FRONT-BACK / DRY. Saturation è bloccato nella Free.",
+              "fallback_alternative": {
+                "plugin_id": "khs-transient-shaper",
+                "plugin_name": "kHs Transient Shaper",
+                "logic_menu_path": "Audio Units > Kilohearts > kHs Transient Shaper",
+                "quick_settings": "Attack +15% / +28% / +40%, Sustain -5% / -12% / -22%, Clip ON"
+              },
+              "parameters": [
+                { "name": "SHARPEN (Range x1/x2)", "value": "+15% (Classic) / +30% (Modern) / +45% x2 (Easycore)", "safe_range": "0% to +60%", "classification": "TASTE" },
+                { "name": "FRONT / BACK", "value": "-45% Front (Classic) / -65% (Modern) / -75% (Easycore)", "safe_range": "-40% to -80% Front", "classification": "TASTE" }
+              ]
+            },
+            {
+              "slot_order": 3,
+              "stage": "S3_DYNAMICS",
+              "plugin_id": "logic-compressor",
+              "plugin_name": "Logic Compressor (Studio FET — 1176)",
+              "logic_menu_path": "Dynamics > Compressor",
+              "role": "Punch controllato preservando il transiente iniziale",
+              "parameters": [
+                { "name": "Circuit / Auto Gain / SC HPF", "value": "Studio FET / Off / SC HPF 80 Hz ON", "safe_range": "SC HPF 60-110 Hz", "classification": "FIXED" },
+                { "name": "Ratio / Attack / Release", "value": "5:1 (4:1 Classic / 6:1 Easy) / Atk 20 ms (25/20/15) / Rel 60 ms (80/60/45)", "safe_range": "Atk 12-35 ms, Rel <= 0.35 x T_1/8", "classification": "FIXED", "bpm_formula": "Release <= 0.35 x (30000 / BPM)" },
+                { "name": "Threshold / Distortion", "value": "3-4 dB (Classic) / 5-7 dB (Modern) / 7-10 dB GR (Easycore) | Dist Off/Soft/Hard", "safe_range": "2 - 12 dB GR", "classification": "SOURCE_DEPENDENT", "target_meter": "5-7 dB GR standard Modern" }
+              ]
+            },
+            {
+              "slot_order": 4,
+              "stage": "S4_CHARACTER",
+              "plugin_id": "klanghelm-ivgi2",
+              "plugin_name": "Klanghelm IVGI2",
+              "logic_menu_path": "Audio Units > Klanghelm > IVGI2",
+              "role": "Armoniche pari sui bassi per far sentire la cassa anche sugli smartphone",
+              "parameters": [
+                { "name": "DRIVE / ASYM MIX / RESPONSE", "value": "Drive 1.5/2.5/3.8 | Asym 6.0/7.5/8.5 | Resp -0.3/0.0/+0.2", "safe_range": "Drive 0.5-5.0", "classification": "TASTE" }
+              ]
+            }
+          ],
+          "sends": [
+            { "aux_id": "AUX_E_PARALLEL_SMASH", "send_level_db": "0.0 dB (Unity)", "mode": "Post-Fader", "classification": "FIXED" }
+          ]
+        },
+        {
+          "strip_id": "E1_snare",
+          "strip_name": "DRUM 02 — SNARE (Top / Main)",
+          "logic_track_type": "audio_track",
+          "panning": "Center (0)",
+          "gain_staging_target": "Picchi -10 a -8 dBFS (se hai Snare Bottom: inverti fase, HPF 200 Hz, blend -10 dB)",
+          "slots": [
+            {
+              "slot_order": 1,
+              "stage": "S5_DYNAMIC_EQ_DEESS",
+              "plugin_id": "tdr-nova",
+              "plugin_name": "TDR Nova (Boxiness & Ring Control)",
+              "logic_menu_path": "Audio Units > Tokyo Dawn Labs > TDR Nova",
+              "role": "HPF pulito + controllo dinamico del cartone/ring 450-650 Hz",
+              "open_format_ref": "presets/open_format/tdr_nova/E_drums_snare_cleanup.xml",
+              "parameters": [
+                { "name": "HPF", "value": "95 Hz (Classic 85 / Easy 110), 18-24 dB/oct", "safe_range": "75 - 120 Hz", "classification": "FIXED" },
+                { "name": "Band I (Dyn Boxy/Ring)", "value": "520 Hz Bell, Q 3.0, Gain -3.0 dB (-2/-3/-4) + Dyn -2.5 dB, Atk 8 ms, Rel 60 ms", "safe_range": "400-700 Hz, -1 to -6 dB", "classification": "SOURCE_DEPENDENT" }
+              ]
+            },
+            {
+              "slot_order": 2,
+              "stage": "S2_TONE_AMP",
+              "plugin_id": "auburn-couture",
+              "plugin_name": "Auburn Sounds Couture (Free)",
+              "logic_menu_path": "Audio Units > Auburn Sounds > Couture",
+              "role": "Crack di bacchetta secco senza gonfiare il bleed del charleston",
+              "free_edition_guard": "Usa SOLO motore transienti (no Saturation).",
+              "parameters": [
+                { "name": "SHARPEN / FRONT-BACK", "value": "Sharpen +18% / +35% / +50% (x2) | Front -40% / -55% / -70%", "safe_range": "0% to +65%", "classification": "TASTE" }
+              ]
+            },
+            {
+              "slot_order": 3,
+              "stage": "S3_DYNAMICS",
+              "plugin_id": "tdr-molotok",
+              "plugin_name": "TDR Molotok (CLA / Distressor Punch)",
+              "logic_menu_path": "Audio Units > Tokyo Dawn Labs > TDR Molotok",
+              "role": "Schiocco esplosivo e spinta sui medi stile CLA",
+              "fallback_alternative": {
+                "plugin_id": "logic-compressor",
+                "plugin_name": "Logic Compressor (Studio FET)",
+                "logic_menu_path": "Dynamics > Compressor",
+                "quick_settings": "Ratio 6:1, Atk 18 ms, Rel 60 ms, Auto Off, Dist Soft/Clip, 6-8 dB GR"
+              },
+              "parameters": [
+                { "name": "Mode (α-β-σ)", "value": "Sigma (Classic) / Sigma-Beta (Modern) / Alpha (Easycore)", "safe_range": "Alpha / Beta / Sigma", "classification": "TASTE" },
+                { "name": "RATIO / ATK / REL", "value": "Ratio 4:1 / 6:1 / 8.5:1 | Atk 25 / 18 / 12 ms | Rel 90 / 65 / 45 ms", "safe_range": "Atk 8-35 ms, Rel <= 0.35 x T_1/8", "classification": "FIXED", "bpm_formula": "Release <= 0.35 x (30000 / BPM)" },
+                { "name": "THRESHOLD", "value": "4-5 dB (Classic) / 6-8 dB (Modern) / 9-12 dB GR (Easycore)", "safe_range": "3 - 14 dB GR", "classification": "SOURCE_DEPENDENT", "target_meter": "6-8 dB GR Modern" }
+              ]
+            },
+            {
+              "slot_order": 4,
+              "stage": "S4_CHARACTER",
+              "plugin_id": "logic-channel-eq",
+              "plugin_name": "Logic Channel EQ (Additive Body + Crack)",
+              "logic_menu_path": "EQ > Channel EQ",
+              "role": "Colpo nel petto 200 Hz, crack 4 kHz e cordiera 8.5 kHz",
+              "parameters": [
+                { "name": "Chest Body", "value": "205 Hz Q 1.4: +2.5 / +4.0 / +5.0 dB", "safe_range": "170-240 Hz, +1 to +6 dB", "classification": "SOURCE_DEPENDENT" },
+                { "name": "Pop-Punk Crack", "value": "4.0 kHz Q 1.2: +2.5 (3.2k) / +4.0 / +5.5 dB (4.8k)", "safe_range": "2.8-5.5 kHz, +1 to +6 dB", "classification": "TASTE" },
+                { "name": "Wire Sizzle Shelf", "value": "8.5 kHz High Shelf: +2.0 / +3.0 / +4.0 dB", "safe_range": "0 to +5 dB (riduci se bleed hat)", "classification": "TASTE" }
+              ]
+            },
+            {
+              "slot_order": 5,
+              "stage": "S4_CHARACTER",
+              "plugin_id": "khs-clipper",
+              "plugin_name": "kHs Clipper (Peak Shaver — Kilohearts Essentials)",
+              "logic_menu_path": "Audio Units > Kilohearts > kHs Clipper",
+              "role": "Rasa 1.5-3.0 dB di micro-picchi dello snare così il rullante suona più forte senza far pompare il Mix Bus!",
+              "fallback_alternative": {
+                "plugin_id": "logic-phat-fx",
+                "plugin_name": "Logic Phat FX (Solo Soft Saturation + Soft Limit)",
+                "logic_menu_path": "Multi Effects > Phat FX",
+                "quick_settings": "Solo Distortion Soft Sat 15-25% + Master Soft Limit ON, gain-matched"
+              },
+              "parameters": [
+                { "name": "Threshold / Knee", "value": "Taglia 1.0 dB (Classic Soft) / 2.0 dB (Modern) / 3.0 dB (Easycore Hard)", "safe_range": "0.5 - 3.5 dB peak shave", "classification": "SOURCE_DEPENDENT", "target_meter": "1.5-3.0 dB di peak shaving invisibile" }
+              ]
+            }
+          ],
+          "sends": [
+            { "aux_id": "AUX_E_PARALLEL_SMASH", "send_level_db": "0.0 dB (Unity)", "mode": "Post-Fader", "classification": "FIXED" },
+            { "aux_id": "AUX_E_SNARE_PLATE", "send_level_db": "-12 dB (Classic) / -9 dB (Modern) / -7 dB (Easycore)", "mode": "Post-Fader", "classification": "TASTE" }
+          ]
+        },
+        {
+          "strip_id": "E1_toms",
+          "strip_name": "DRUM 03 — TOMS BUS (Rack L 35% / Floor R 55%)",
+          "logic_track_type": "sub_bus",
+          "panning": "Audience: Rack 1 L 35% (28/35/45%), Rack 2 Center-R12%, Floor R 55% (40/55/65%)",
+          "gain_staging_target": "Strip-silence manuale tra i fill (fade-in 5 ms, fade-out 200-350 ms) + polarità allineata a OH",
+          "slots": [
+            {
+              "slot_order": 1,
+              "stage": "S1_CLEANUP",
+              "plugin_id": "logic-channel-eq",
+              "plugin_name": "Logic Channel EQ (Per-Tom / Bus)",
+              "logic_menu_path": "EQ > Channel EQ",
+              "role": "HPF per-tom, scavo cartone 350-500 Hz, boost fondamentale + attacco 4 kHz",
+              "parameters": [
+                { "name": "HPF / LPF", "value": "Rack HPF 95 Hz / Floor HPF 60 Hz (24 dB/oct) | LPF 11 kHz", "safe_range": "15 Hz sotto la fondamentale", "classification": "SOURCE_DEPENDENT" },
+                { "name": "Boxy Scoop", "value": "420 Hz Q 1.6: -4.0 (Classic) / -6.0 (Modern) / -8.0 dB (Easycore)", "safe_range": "300-550 Hz, -2 to -10 dB", "classification": "SOURCE_DEPENDENT" },
+                { "name": "Fundamental & Stick Slap", "value": "Rack 130 Hz / Floor 80 Hz (+3.5 dB) + Stick 4.2 kHz (+2.5/+4.0/+5.5 dB)", "safe_range": "+2 to +6 dB", "classification": "TASTE" }
+              ]
+            },
+            {
+              "slot_order": 2,
+              "stage": "S2_TONE_AMP",
+              "plugin_id": "auburn-couture",
+              "plugin_name": "Auburn Sounds Couture (Free)",
+              "logic_menu_path": "Audio Units > Auburn Sounds > Couture",
+              "role": "Attacco esplosivo sui fill",
+              "parameters": [
+                { "name": "SHARPEN / FRONT-BACK", "value": "+12% / +25% / +38% | Front -50%", "safe_range": "0% to +50%", "classification": "TASTE" }
+              ]
+            },
+            {
+              "slot_order": 3,
+              "stage": "S3_DYNAMICS",
+              "plugin_id": "logic-compressor",
+              "plugin_name": "Logic Compressor (Studio VCA — Focusrite Red 3)",
+              "logic_menu_path": "Dynamics > Compressor",
+              "role": "Controllo pulito con attacco lento (25-30 ms) per mantenere la pacca",
+              "parameters": [
+                { "name": "Circuit / Ratio / Atk / Rel", "value": "Studio VCA, Auto Off, Ratio 4:1 (3/4/5), Atk 28 ms, Rel 75 ms (100/75/55)", "safe_range": "Atk 20-35 ms", "classification": "FIXED" },
+                { "name": "Threshold", "value": "3-4 / 4-6 / 6-8 dB GR", "safe_range": "3 - 8 dB GR", "classification": "SOURCE_DEPENDENT", "target_meter": "4-6 dB GR Modern" }
+              ]
+            },
+            {
+              "slot_order": 4,
+              "stage": "S4_CHARACTER",
+              "plugin_id": "klanghelm-ivgi2",
+              "plugin_name": "Klanghelm IVGI2",
+              "logic_menu_path": "Audio Units > Klanghelm > IVGI2",
+              "role": "Peso analogico sui tom",
+              "parameters": [
+                { "name": "DRIVE / ASYM MIX", "value": "Drive 1.5/2.5/3.5 | Asym 6.5", "safe_range": "Drive 1.0-4.0", "classification": "TASTE" }
+              ]
+            }
+          ],
+          "sends": [
+            { "aux_id": "AUX_E_PARALLEL_SMASH", "send_level_db": "-2 dB (Classic) / 0 dB (Modern/Easy)", "mode": "Post-Fader", "classification": "TASTE" },
+            { "aux_id": "AUX_E_SNARE_PLATE", "send_level_db": "-14 / -11 / -9 dB", "mode": "Post-Fader", "classification": "TASTE" }
+          ]
+        },
+        {
+          "strip_id": "E1_overheads",
+          "strip_name": "DRUM 04 — OVERHEADS & CYMBALS (Pan 85-100% L/R)",
+          "logic_track_type": "audio_track",
+          "panning": "85% L/R (Classic) / 100% L/R (Modern & Easycore) — Correlometer > +0.40",
+          "gain_staging_target": "Allinea lo snare al centro tra OH L e OH R; MAI inviare gli OH al Parallel Smash!",
+          "slots": [
+            {
+              "slot_order": 1,
+              "stage": "S1_CLEANUP",
+              "plugin_id": "logic-channel-eq",
+              "plugin_name": "Logic Channel EQ (Profile-Critical HPF)",
+              "logic_menu_path": "EQ > Channel EQ",
+              "role": "HPF tarato sullo stile (naturale vs sample-heavy Easycore) + LPF 16.5 kHz",
+              "parameters": [
+                { "name": "HPF (Profile-Critical)", "value": "120 Hz (Classic) / 280 Hz (Modern) / 420 Hz (Easycore), 24 dB/oct", "safe_range": "100-480 Hz secondo stile", "classification": "SOURCE_DEPENDENT" },
+                { "name": "Boxy Scoop / LPF", "value": "600 Hz -2.5/-3.0/-3.5 dB Q 1.2 | LPF 16.5 kHz (12 dB/oct)", "safe_range": "LPF 15-18 kHz", "classification": "FIXED" }
+              ]
+            },
+            {
+              "slot_order": 2,
+              "stage": "S5_DYNAMIC_EQ_DEESS",
+              "plugin_id": "tdr-nova",
+              "plugin_name": "TDR Nova (Cymbal Icepick Tamer — Freeware Soothe)",
+              "logic_menu_path": "Audio Units > Tokyo Dawn Labs > TDR Nova",
+              "role": "Doma dinamicamente 3.2 kHz e 5.5 kHz così i piatti non scontrano voce e chitarre",
+              "open_format_ref": "presets/open_format/tdr_nova/E_drums_overheads_tamer.xml",
+              "parameters": [
+                { "name": "Band I (Dyn Clang)", "value": "3.2 kHz Q 2.0, Dyn ON, Ratio 3:1, Atk 5 ms, Rel 60 ms (-2.5/-3.5/-4.5 dB)", "safe_range": "2.8-3.6 kHz", "classification": "SOURCE_DEPENDENT" },
+                { "name": "Band II (Dyn Icepick)", "value": "5.5 kHz Q 2.2, Static -1 dB, Dyn ON, Ratio 3.5:1, Atk 3 ms, Rel 50 ms (-3/-4.5/-6 dB)", "safe_range": "4.5-6.5 kHz", "classification": "SOURCE_DEPENDENT" },
+                { "name": "Band III (Dyn Sizzle)", "value": "9.0 kHz Q 1.5, Dyn ON, Ratio 2.5:1 (-2/-3.5 dB)", "safe_range": "8.5-10 kHz", "classification": "SOURCE_DEPENDENT" }
+              ]
+            },
+            {
+              "slot_order": 3,
+              "stage": "S3_DYNAMICS",
+              "plugin_id": "tdr-kotelnikov",
+              "plugin_name": "TDR Kotelnikov (Peak Catch)",
+              "logic_menu_path": "Audio Units > Tokyo Dawn Labs > TDR Kotelnikov",
+              "role": "Controlla i picchi di rullante negli OH senza far pompare i crash",
+              "parameters": [
+                { "name": "RATIO / PEAK CREST / ATK / REL", "value": "2.5:1 / Crest 4 dB / Atk 8 ms / Rel Peak 35 ms / RMS 140 ms / SC HP 150 Hz", "safe_range": "1-4 dB GR", "classification": "FIXED" },
+                { "name": "THRESHOLD", "value": "1-2 (Classic) / 2-3 (Modern) / 3-4 dB GR (Easycore)", "safe_range": "1 - 4 dB GR", "classification": "SOURCE_DEPENDENT", "target_meter": "2-3 dB GR Modern" }
+              ]
+            },
+            {
+              "slot_order": 4,
+              "stage": "S4_CHARACTER",
+              "plugin_id": "klanghelm-ivgi2",
+              "plugin_name": "Klanghelm IVGI2 (Tape High-End Smoother)",
+              "logic_menu_path": "Audio Units > Klanghelm > IVGI2",
+              "role": "Arrotonda le punte dei piatti in stile nastro analogico",
+              "parameters": [
+                { "name": "DRIVE / ASYM / RESPONSE", "value": "Drive 1.0/1.5/2.0 | Asym 8.0 | Response +0.4 HF+", "safe_range": "Drive 1.0-2.5", "classification": "TASTE" }
+              ]
+            }
+          ]
+        },
+        {
+          "strip_id": "E1_room",
+          "strip_name": "DRUM 05 — ROOM MICS (Explosive Size)",
+          "logic_track_type": "audio_track",
+          "panning": "Stereo (Blend fader: -14 Classic / -11 Modern / -9 dB Easycore)",
+          "gain_staging_target": "-12 dBFS peak; controlla fase contro OH su Correlometer",
+          "slots": [
+            {
+              "slot_order": 1,
+              "stage": "S1_CLEANUP",
+              "plugin_id": "logic-channel-eq",
+              "plugin_name": "Logic Channel EQ (Pre-Smash Room Filter)",
+              "logic_menu_path": "EQ > Channel EQ",
+              "role": "Elimina fango basso e impedisce ai piatti schiacciati di diventare rumore bianco",
+              "parameters": [
+                { "name": "HPF / Mud / LPF", "value": "HPF 90/120/150 Hz (24 dB/oct) | 380 Hz -3/-4.5/-6 dB | LPF 9.5/7.5/6.0 kHz", "safe_range": "LPF 5.5-10 kHz", "classification": "FIXED" }
+              ]
+            },
+            {
+              "slot_order": 2,
+              "stage": "S3_DYNAMICS",
+              "plugin_id": "logic-compressor",
+              "plugin_name": "Logic Compressor (Studio FET — Crushed Room)",
+              "logic_menu_path": "Dynamics > Compressor",
+              "role": "Pompa la stanza esplosiva stile Andrew Wade / CLA",
+              "parameters": [
+                { "name": "Circuit / SC HPF / Auto Gain", "value": "Studio FET / SC HPF 120 Hz ON / Auto Off", "safe_range": "SC HPF 100-140 Hz", "classification": "FIXED" },
+                { "name": "Ratio / Atk / Rel / Dist", "value": "Ratio 8/12/20:1 | Atk 10/3/0.5 ms | Rel 70/45/25 ms | Dist Soft/Hard/Clip", "safe_range": "6-20 dB GR", "classification": "TASTE" },
+                { "name": "Threshold", "value": "6-8 / 10-14 / 15-20 dB GR", "safe_range": "6 - 20 dB GR", "classification": "SOURCE_DEPENDENT", "target_meter": "10-14 dB GR Modern" }
+              ]
+            },
+            {
+              "slot_order": 3,
+              "stage": "S4_CHARACTER",
+              "plugin_id": "voxengo-tubeamp",
+              "plugin_name": "Voxengo Tube Amp",
+              "logic_menu_path": "Audio Units > Voxengo > Tube Amp",
+              "role": "Grinta valvolare da stadio sulla stanza",
+              "parameters": [
+                { "name": "Mode / Drive / Bias / LP", "value": "Mode 1 (Easy Mode 2) | Drive +3/+6/+9.5 dB | Bias 35/50/65% | LP 9/7.5/6 kHz", "safe_range": "Drive +2 to +11 dB", "classification": "TASTE" }
+              ]
+            }
+          ]
+        },
+        {
+          "strip_id": "E1_drum_bus_master",
+          "strip_name": "DRUM BUS MASTER (Summing Stack — SSL Glue + Clip)",
+          "logic_track_type": "summing_stack_master",
+          "panning": "Stereo",
+          "gain_staging_target": "Ingresso -8 a -5 dBFS peak (-18 dBFS RMS); solo coro -10/-8.5 LUFS Modern",
+          "slots": [
+            {
+              "slot_order": 1,
+              "stage": "S5_DYNAMIC_EQ_DEESS",
+              "plugin_id": "tdr-nova",
+              "plugin_name": "TDR Nova (Dynamic Bus Polish)",
+              "logic_menu_path": "Audio Units > Tokyo Dawn Labs > TDR Nova",
+              "role": "HPF 25 Hz + controllo dinamico low-mid 360 Hz e crash 4.5 kHz",
+              "open_format_ref": "presets/open_format/tdr_nova/E_drums_bus_master.xml",
+              "parameters": [
+                { "name": "HPF / Band I / Band II", "value": "HPF 25 Hz | B1 360 Hz -1 dB + Dyn -1.5 dB | B2 4.8 kHz Dyn -1.5/-2.5 dB", "safe_range": "Max -2.5 dB GR per banda", "classification": "SOURCE_DEPENDENT" }
+              ]
+            },
+            {
+              "slot_order": 2,
+              "stage": "S3_DYNAMICS",
+              "plugin_id": "logic-compressor",
+              "plugin_name": "Logic Compressor (Vintage VCA — SSL G-Bus Glue!)",
+              "logic_menu_path": "Dynamics > Compressor",
+              "role": "Il classico SSL G-Bus Drum Glue a 30 ms di attacco",
+              "fallback_alternative": {
+                "plugin_id": "tdr-kotelnikov",
+                "plugin_name": "TDR Kotelnikov",
+                "logic_menu_path": "Audio Units > Tokyo Dawn Labs > TDR Kotelnikov",
+                "quick_settings": "Ratio 2.5:1, Crest 5 dB, Atk 25 ms, Rel Peak 40 ms / RMS 160 ms, SC HP 100 Hz, 2-3 dB GR"
+              },
+              "parameters": [
+                { "name": "Circuit / Auto Gain / SC HPF", "value": "Vintage VCA (SSL G-Bus) / Auto Off / SC HPF 95 Hz (80/95/110)", "safe_range": "Vintage VCA", "classification": "FIXED" },
+                { "name": "Ratio / Attack / Release", "value": "Ratio 2:1 (Classic) / 4:1 (Modern & Easy) | Atk 30 ms | Rel Auto (o 65 ms Easy)", "safe_range": "Atk 25-35 ms sacro!", "classification": "FIXED" },
+                { "name": "Threshold / Distortion", "value": "1.5-2.5 / 2.5-3.5 / 3.5-4.5 dB GR | Dist Off / Soft / Clip", "safe_range": "1 - 5 dB GR", "classification": "SOURCE_DEPENDENT", "target_meter": "2.5-3.5 dB GR Modern" }
+              ]
+            },
+            {
+              "slot_order": 3,
+              "stage": "S4_CHARACTER",
+              "plugin_id": "klanghelm-ivgi2",
+              "plugin_name": "Klanghelm IVGI2 (Console Glue)",
+              "logic_menu_path": "Audio Units > Klanghelm > IVGI2",
+              "role": "Calore nastro/console + Crosstalk analogico stereo",
+              "parameters": [
+                { "name": "DRIVE / ASYM / RESP / CROSSTALK", "value": "Drive 1.2/2.0/3.0 | Asym 7.0/6.0/4.5 | Resp +0.2/0.0 | Crosstalk -75 dB", "safe_range": "Drive 0.5-4.0", "classification": "TASTE" }
+              ]
+            },
+            {
+              "slot_order": 4,
+              "stage": "S4_CHARACTER",
+              "plugin_id": "khs-clipper",
+              "plugin_name": "kHs Clipper (Drum Bus Peak Shaver)",
+              "logic_menu_path": "Audio Units > Kilohearts > kHs Clipper",
+              "role": "Rasa 1.5-3.0 dB di spike di rullante/cassa dando +2 dB di loudness pulita al mix!",
+              "parameters": [
+                { "name": "Threshold / Knee", "value": "Shave 1.0 dB (Classic Soft) / 2.0 dB (Modern) / 3.0 dB (Easycore Hard)", "safe_range": "1.0 - 3.0 dB max", "classification": "SOURCE_DEPENDENT", "target_meter": "1.5-2.5 dB peak shave" }
+              ]
+            },
+            {
+              "slot_order": 5,
+              "stage": "S7_SAFETY_METER",
+              "plugin_id": "khs-limiter",
+              "plugin_name": "kHs Limiter + SPAN + Correlometer + Youlean",
+              "logic_menu_path": "Audio Units > Kilohearts > kHs Limiter",
+              "role": "Safety ceiling -1.0 dBFS (max 1 dB GR) + controllo fase (> +0.30) e spettro",
+              "parameters": [
+                { "name": "Ceiling / Max Safety GR", "value": "-1.0 dBFS / max 0.5-1.0 dB GR", "safe_range": "-1.0 dBFS", "classification": "FIXED" }
+              ]
+            }
+          ]
+        }
+      ],
+      "troubleshooting": [
+        { "symptom": "Kick/Snare fangosi e impastati", "diagnosis": "Accumulo 250-450 Hz o HPF troppo bassi su Overheads/Room", "actions": ["Alza HPF Overheads a 280-350 Hz e Room a 130 Hz.", "Allarga lo scavo Kick 350-420 Hz a -6 dB e attiva TDR Nova Band I sul Drum Bus (-2 dB)."] },
+        { "symptom": "Rullante inscatolato (cartone 450-750 Hz)", "diagnosis": "Risonanza fusto amplificata da compressione e Parallel Smash", "actions": ["Scava la risonanza esatta su Snare TDR Nova (-3.5 static + -3 dynamic).", "Verifica taglio -4 dB @ 450 Hz nel Channel EQ pre-smash su Aux Parallel Smash."] },
+        { "symptom": "Piatti icepick taglienti 3.5-8 kHz", "diagnosis": "Scontro crash con chitarre e voce", "actions": ["Spingi TDR Nova su Overheads a 3.2 kHz (-3.5 dB) e 5.5 kHz (-5 dB).", "Verifica che gli OH NON siano mandati al Parallel Smash e imposta IVGI2 RESPONSE a +0.4 HF+."] },
+        { "symptom": "Batteria fiacca senza punch", "diagnosis": "Attack dei compressori troppo veloci (<10 ms sui fusti o <25 ms sul Drum Bus)", "actions": ["Imposta Attack 18-25 ms su Kick/Snare e 30 ms su Vintage VCA Drum Bus (con SC HPF 95 Hz!).", "Alza Couture Sharpen su Kick/Snare e spingi il fader Parallel Smash di +2/+3 dB."] },
+        { "symptom": "Rullante perso nel muro di chitarre", "diagnosis": "Picchi non clippati attivano il limiter del Mix Bus", "actions": ["Usa kHs Clipper su Snare e Drum Bus (2-3 dB peak shave), boost 200 Hz (+3.5 dB) e 4.0 kHz (+4 dB), e imposta Pre-Delay 18-22 ms su Snare Plate."] },
+        { "symptom": "Kit vuoto/fuori fase in mono", "diagnosis": "Overheads disallineati rispetto allo snare o polarità invertita", "actions": ["Inserisci Voxengo Correlometer + Logic Gain Mono: prova Phase Invert su Kick/Snare/Toms rispetto agli OH e riallinea i campioni di OH L/R sul transiente del rullante."] }
+      ]
+    },
+    {
+      "id": "E2_stereo_kit_all_in_one",
+      "name": "All-in-One Stereo Kit (Logic Drummer / Stereo Loop / Demo Veloce)",
+      "intensity": "modern_punchy",
+      "reference_artists": ["Logic Pro Drummer", "Stereo Drum Sampler", "Quick Pop-Punk Pre-Production"],
+      "sonic_goal": "Trasformare una singola traccia batteria stereo in un kit Pop Punk grosso e controllato usando EQ dinamico, transient shaping cauto, SSL Bus Glue e Parallel Smash pre-filtrato (LPF 4 kHz per non schiacciare i piatti!).",
+      "logic_architecture": "1 Traccia Stereo Batteria + Send Bus 11 verso Aux Parallel Smash PRE-FILTRATO (HPF 50 Hz / LPF 4.0 kHz così schiaccia solo cassa e rullante!).",
+      "bpm_dependent_rules": [
+        "Release Parallel Smash Aux: 25-40 ms in base al BPM (160-190 BPM).",
+        "Vintage VCA Drum Bus Release: Auto (o 65 ms a 180+ BPM)."
+      ],
+      "channels": [
+        {
+          "strip_id": "E2_stereo_track",
+          "strip_name": "DRUM STEREO KIT — All-in-One",
+          "logic_track_type": "stereo_kit",
+          "panning": "Stereo",
+          "gain_staging_target": "-18 dBFS RMS / picchi -8 dBFS prima dello Slot 1",
+          "slots": [
+            {
+              "slot_order": 1,
+              "stage": "S5_DYNAMIC_EQ_DEESS",
+              "plugin_id": "tdr-nova",
+              "plugin_name": "TDR Nova (4-Band Stereo Kit Sculpt)",
+              "logic_menu_path": "Audio Units > Tokyo Dawn Labs > TDR Nova",
+              "role": "Pulisce fango, spinge sub+crack e doma dinamicamente i piatti 5.5 kHz",
+              "open_format_ref": "presets/open_format/tdr_nova/E2_drums_stereo_kit.xml",
+              "parameters": [
+                { "name": "HPF / LPF", "value": "HPF 28 Hz (18 dB/oct) / LPF 16.5 kHz (12 dB/oct)", "safe_range": "HPF 22-35 Hz", "classification": "FIXED" },
+                { "name": "Band I (Kick Punch)", "value": "65 Hz Q 1.3: +2.5 dB (+1.5/+2.5/+3.5)", "safe_range": "+1 to +4 dB", "classification": "SOURCE_DEPENDENT" },
+                { "name": "Band II (Boxy Mud)", "value": "350 Hz Q 1.4: -3.0 dB + Dyn -1.5 dB", "safe_range": "-2 to -5 dB", "classification": "SOURCE_DEPENDENT" },
+                { "name": "Band III (Snare Crack)", "value": "3.5 kHz Q 1.5: +2.0 dB", "safe_range": "+1 to +3 dB", "classification": "TASTE" },
+                { "name": "Band IV (Dyn Cymbal Icepick)", "value": "5.5 kHz Q 2.0: Gain 0 dB, Dyn ON, Ratio 3:1, Atk 4 ms, Rel 50 ms (-4 dB GR)", "safe_range": "-2.5 to -5.5 dB GR", "classification": "SOURCE_DEPENDENT" }
+              ]
+            },
+            {
+              "slot_order": 2,
+              "stage": "S2_TONE_AMP",
+              "plugin_id": "auburn-couture",
+              "plugin_name": "Auburn Sounds Couture (Free — Cauto su Stereo)",
+              "logic_menu_path": "Audio Units > Auburn Sounds > Couture",
+              "role": "Aggiunge attacco ai fusti senza rendere appuntiti i piatti (Dry 20-35%)",
+              "parameters": [
+                { "name": "SHARPEN / FRONT / DRY", "value": "Sharpen +18% (+10/+20/+30) | Front -40% | Dry 20% (80% Wet)", "safe_range": "Max +30% su kit stereo", "classification": "TASTE" }
+              ]
+            },
+            {
+              "slot_order": 3,
+              "stage": "S3_DYNAMICS",
+              "plugin_id": "logic-compressor",
+              "plugin_name": "Logic Compressor (Vintage VCA — SSL Glue)",
+              "logic_menu_path": "Dynamics > Compressor",
+              "role": "Colla SSL con SC HPF 95 Hz così la cassa non pompa i piatti",
+              "parameters": [
+                { "name": "Circuit / Ratio / Atk / Rel / SC HPF", "value": "Vintage VCA, Auto Off, 4:1, Atk 30 ms, Rel Auto, SC HPF 95 Hz, 3-4 dB GR", "safe_range": "2 - 5 dB GR", "classification": "FIXED" }
+              ]
+            },
+            {
+              "slot_order": 4,
+              "stage": "S4_CHARACTER",
+              "plugin_id": "klanghelm-ivgi2",
+              "plugin_name": "Klanghelm IVGI2",
+              "logic_menu_path": "Audio Units > Klanghelm > IVGI2",
+              "role": "Saturazione analogica morbida su piatti e fusti",
+              "parameters": [
+                { "name": "DRIVE / ASYM / RESP", "value": "Drive 2.2 | Asym 6.0 | Resp +0.25 HF+ | Crosstalk -80 dB", "safe_range": "Drive 1.5-3.5", "classification": "TASTE" }
+              ]
+            },
+            {
+              "slot_order": 5,
+              "stage": "S4_CHARACTER",
+              "plugin_id": "khs-clipper",
+              "plugin_name": "kHs Clipper + kHs Limiter (Safety)",
+              "logic_menu_path": "Audio Units > Kilohearts > kHs Clipper",
+              "role": "Rasa 1.5-2.5 dB di picchi rullante + safety ceiling -1.0 dBFS",
+              "parameters": [
+                { "name": "Peak Shave / Safety Ceiling", "value": "Clipper 2.0 dB shave -> kHs Limiter -1.0 dBFS", "safe_range": "1.5 - 2.5 dB", "classification": "SOURCE_DEPENDENT" }
+              ]
+            }
+          ],
+          "sends": [
+            { "aux_id": "AUX_E_PARALLEL_SMASH", "send_level_db": "0.0 dB (ATTIVA LPF 4.0 kHz pre-smash su Aux!)", "mode": "Post-Fader", "classification": "TASTE", "notes": "Su Stereo Kit imposta LPF 4.0 kHz (24 dB/oct) nel Channel EQ di Aux Smash così schiacci solo cassa e rullante senza i piatti!" }
+          ]
+        }
+      ],
+      "troubleshooting": [
+        { "symptom": "I piatti pompano col Parallel Smash", "diagnosis": "Manca il filtro LPF pre-compressione sull'Aux Smash", "actions": ["Imposta LPF 4.0 kHz (24 dB/oct) nel Channel EQ PRIMA del compressore sull'Aux Bus 11."] },
+        { "symptom": "Piatti troppo appuntiti dopo Couture", "diagnosis": "Sharpen troppo alto su una traccia stereo completa", "actions": ["Abbassa Couture Sharpen sotto +15% e aumenta Dry al 40%."] },
+        { "symptom": "Cassa troppo pesante che abbassa il rullante", "diagnosis": "SC HPF spento sul compressore Vintage VCA", "actions": ["Attiva Side Chain Filter HPF a 95-110 Hz su Logic Vintage VCA."] },
+        { "symptom": "Rullante troppo scuro nello stereo kit", "diagnosis": "Band III di TDR Nova troppo bassa", "actions": ["Alza TDR Nova Band III (3.5-4.0 kHz) a +3 dB e abbassa Band II (350 Hz) a -4 dB."] },
+        { "symptom": "Collasso mono sui loop stereo", "diagnosis": "Fase sporca sul loop di partenza", "actions": ["Controlla Voxengo Correlometer (> +0.35) e usa kHs Stereo per stringere leggermente sotto i 150 Hz se necessario."] }
+      ]
+    }
+  ],
+  "shared_aux_sends": [
+    {
+      "aux_id": "AUX_E_PARALLEL_SMASH",
+      "aux_name": "FX_DRUM_PARALLEL_SMASH (Bus 11 — CLA All-Buttons Crush)",
+      "purpose": "Schiaccia Kick + Snare + Toms (MAI Overheads!) per densità e sustain esplosivo sotto la batteria dry",
+      "output_routing": "Invia DENTRO il Summing Stack DRUM_BUS_MASTER",
+      "default_fader_blend": "-18 dB (Classic) / -13 dB (Modern) / -9 dB (Easycore)",
+      "slots": [
+        {
+          "slot_order": 1,
+          "stage": "S1_CLEANUP",
+          "plugin_id": "logic-channel-eq",
+          "plugin_name": "Logic Channel EQ (Pre-Smash Shape)",
+          "logic_menu_path": "EQ > Channel EQ",
+          "role": "Toglie sub inutili e cartone 400 Hz prima di 20 dB di GR (LPF 4.0 kHz se usato su Stereo Kit E2!)",
+          "parameters": [
+            { "name": "HPF / Boxy Cut / LPF", "value": "HPF 45 Hz (18 dB/oct) | 400 Hz -3.5 dB Q 1.2 | LPF 10 kHz (4.0 kHz su E2 Stereo!)", "safe_range": "HPF 40-55 Hz", "classification": "FIXED" }
+          ]
+        },
+        {
+          "slot_order": 2,
+          "stage": "S3_DYNAMICS",
+          "plugin_id": "logic-compressor",
+          "plugin_name": "Logic Compressor (Studio FET — All-Buttons-In) o TDR Molotok",
+          "logic_menu_path": "Dynamics > Compressor",
+          "role": "Distruzione controllata dei transienti e sustain pompato",
+          "fallback_alternative": {
+            "plugin_id": "tdr-molotok",
+            "plugin_name": "TDR Molotok (Alpha Crush)",
+            "logic_menu_path": "Audio Units > Tokyo Dawn Labs > TDR Molotok",
+            "quick_settings": "Mode Alpha, Ratio 10.9:1, Atk 0.5 ms, Rel 25 ms, 15-20 dB GR"
+          },
+          "parameters": [
+            { "name": "Circuit / Ratio / Atk / Rel / SC HPF", "value": "Studio FET, Auto Off, Ratio 20:1 (12/20/30), Atk 0.5 ms, Rel 30 ms (50/30/15), SC HPF 90 Hz", "safe_range": "14-24 dB GR", "classification": "FIXED" },
+            { "name": "Threshold / Distortion", "value": "14-18 dB GR (Modern) | Dist Soft / Hard / Clip", "safe_range": "10 - 24 dB GR", "classification": "SOURCE_DEPENDENT", "target_meter": "14-18 dB GR Modern" }
+          ]
+        },
+        {
+          "slot_order": 3,
+          "stage": "S4_CHARACTER",
+          "plugin_id": "voxengo-tubeamp",
+          "plugin_name": "Voxengo Tube Amp + Smiley EQ",
+          "logic_menu_path": "Audio Units > Voxengo > Tube Amp",
+          "role": "Grinta valvolare + leggero Smiley EQ post-smash (+3 dB @ 80 Hz e +3 dB @ 5.5 kHz)",
+          "parameters": [
+            { "name": "Mode / Drive / Bias / LP", "value": "Mode 1 (Easy Mode 2) | Drive +4/+7/+11 dB | Bias 55% | LP 8 kHz", "safe_range": "Drive +3 to +11 dB", "classification": "TASTE" }
+          ]
+        }
+      ]
+    },
+    {
+      "aux_id": "AUX_E_SNARE_PLATE",
+      "aux_name": "FX_DRUM_SNARE_PLATE (Bus 12 — Abbey Road Snare Plate)",
+      "purpose": "Coda metallica densa e controllata per rullante e tom, tarata sul BPM",
+      "output_routing": "Invia DENTRO il Summing Stack DRUM_BUS_MASTER",
+      "default_fader_blend": "0 dB (dosare dal Send: Snare -12/-9/-7 dB, Toms -14/-11/-9 dB)",
+      "slots": [
+        {
+          "slot_order": 1,
+          "stage": "S1_CLEANUP",
+          "plugin_id": "logic-channel-eq",
+          "plugin_name": "Logic Channel EQ (Abbey Road Pre-EQ)",
+          "logic_menu_path": "EQ > Channel EQ",
+          "role": "Evita che i bassi del rullante o le alte dei piatti sporchino il plate",
+          "parameters": [
+            { "name": "HPF / LPF", "value": "HPF 400 Hz (300/400/500, 24 dB/oct) / LPF 7.0 kHz (8/7/6, 12 dB/oct)", "safe_range": "HPF 250-600 Hz / LPF 5-9 kHz", "classification": "FIXED" }
+          ]
+        },
+        {
+          "slot_order": 2,
+          "stage": "S6_SPACE_MOD",
+          "plugin_id": "dragonfly-plate",
+          "plugin_name": "Dragonfly Plate Reverb (o TAL-Reverb-4)",
+          "logic_menu_path": "Audio Units > Michael Willis > Dragonfly Plate Reverb",
+          "role": "Plate metallico 100% Wet tarato sul BPM",
+          "fallback_alternative": {
+            "plugin_id": "tal-reverb-4",
+            "plugin_name": "TAL-Reverb-4",
+            "logic_menu_path": "Audio Units > TAL-Togu Audio Line > TAL-Reverb-4",
+            "quick_settings": "Dry 0%, Wet 100%, Delay 18 ms, Size 0.45 (~0.8 s), Diffuse 0.85, LC 400 Hz, HC 7 kHz"
+          },
+          "parameters": [
+            { "name": "Dry / Wet / Algorithm", "value": "0% / 100% / Tank (Modern/Easy) o Nested (Classic)", "safe_range": "0% / 100%", "classification": "FIXED" },
+            { "name": "Predelay", "value": "18 ms (12 Classic / 18 Modern / 22 Easy)", "safe_range": "10 - 25 ms", "classification": "TASTE" },
+            { "name": "Decay (RT60)", "value": "0.75 s (calcolare 1.8 x 60000/BPM!)", "safe_range": "0.50 - 1.10 s", "classification": "SOURCE_DEPENDENT", "bpm_formula": "1.8 x (60000 / BPM)" },
+            { "name": "Low Cut / High Cut / Dampen / Width", "value": "LC 350 Hz / HC 7.5 kHz / Damp 5.5 kHz / Width 115%", "safe_range": "Width 100-125%", "classification": "FIXED" }
+          ]
+        }
+      ]
+    }
+  ],
+  "optional_tier_b_upgrades": [
+    {
+      "plugin_name": "Analog Obsession BUSTERse / FETISH",
+      "replaces_or_augments": "Alternative analogiche opzionali a Logic Vintage VCA e Studio FET",
+      "usage_note": "Logic Vintage VCA (SSL G-Bus) e Studio FET (1176) coprono già al 100% questi ruoli nativamente."
+    }
+  ],
+  "logic_save_guide": {
+    "cst_paths": [
+      "~/Music/Audio Music Apps/Channel Strip Settings/Track/PopPunk/E_Drums/",
+      "~/Music/Audio Music Apps/Channel Strip Settings/Aux/PopPunk/E_Drums/"
+    ],
+    "patch_paths": [
+      "~/Music/Audio Music Apps/Patches/Audio/PopPunk/E_Drums/",
+      "~/Music/Audio Music Apps/Patches/Instrument/PopPunk/E_Drums/"
+    ],
+    "steps": [
+      "Crea tutte le tracce batteria (Kick, Snare, Toms, OH, Room) + i 2 Aux (Bus 11 Smash, Bus 12 Plate) e imposta l'Output di TUTTI dentro il Summing Stack DRUM_BUS_MASTER.",
+      "Inserisci la chain del Drum Bus sul Master dello Stack (TDR Nova -> Vintage VCA 30 ms -> IVGI2 -> kHs Clipper -> kHs Limiter + Meter).",
+      "Seleziona il Summing Stack Master > Library (Y) > Save... per salvare l'intero sistema batteria come un singolo .patch richiamabile in 1 clic!"
+    ]
+  }
+}
